@@ -1,454 +1,346 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-    <script src="https://kit.fontawesome.com/a429e5bfb6.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="icon" href="https://uxwing.com/wp-content/themes/uxwing/download/44-hand-gestures/good.png">
-    <link rel="stylesheet" href="shayri/shayri.css">
-    <link rel="stylesheet" href="electrical-engineering/electrical-engineering.css">
-    <title>Er.Narendra Singh</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narendra Singh | Electrical Design & Automation</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{--bg:#fff;--soft:#f6f7fc;--card:#fff;--ink:#15182e;--muted:#626b81;--purple:#4c2bd8;--light:#ede9ff;--line:#e4e5ef;--green:#087c60;margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;transition:background .3s,color .3s}
+body.dark{--bg:#101322;--soft:#171b30;--card:#1e233b;--ink:#f1f2fc;--muted:#b0bad2;--purple:#a899ff;--light:#30295c;--line:#323955;--green:#61ddb5}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1200px;padding:0 5%;margin:auto}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.navbar{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.7px;white-space:nowrap}
+.logo{display:grid;place-items:center;background:#4c2bd8;color:white;width:39px;height:39px;border-radius:11px;font-size:17px;letter-spacing:-1px}
+nav{display:flex;gap:23px;align-items:center;font-size:13px;font-weight:600;color:var(--muted)}
+nav a:hover,.active-link{color:var(--purple)}
+.actions{display:flex;gap:9px;align-items:center}
+.iconbtn{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:40px;height:40px;font-size:21px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;background:#4c2bd8;color:white;border-radius:9px;padding:14px 21px;font-weight:600;font-size:14px;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px #4c2bd82b}
+.outline{background:var(--card);border-color:var(--line);color:var(--ink)}
+.menu{display:none}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:42px;padding-top:65px;padding-bottom:65px}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--purple);font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--purple)}
+h1{font-size:clamp(41px,5.3vw,75px);letter-spacing:-3px;line-height:1.03;margin:21px 0 15px}
+h1 span{color:var(--purple)}
+.role{font-size:clamp(18px,2.2vw,26px);font-weight:600;line-height:1.35;letter-spacing:-.7px;margin:0}
+p{color:var(--muted);line-height:1.75;font-size:15px}
+.hero p{max-width:490px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+.social{display:flex;gap:20px;align-items:center;font-size:13px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+.social a:hover{color:var(--purple)}
+.art{background:#151632;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 20px 45px #20175222}
+.art img{display:block;width:100%;aspect-ratio: .95;object-fit:cover;object-position:50% 24%}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border:1px solid var(--line);padding:25px 0;border-radius:15px}
+.stat{padding:0 25px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{display:block;font-size:20px;letter-spacing:-.5px;margin-bottom:7px;color:var(--purple)}
+.stat small{font-size:12px;color:var(--muted)}
+section{padding:65px 0}
+h2{font-size:clamp(28px,3.7vw,40px);letter-spacing:-1.5px;margin:12px 0}
+.intro{margin:8px 0 28px}
+.soft{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:27px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:23px;transition:.25s;min-width:0}
+.card:hover{transform:translateY(-4px);border-color:var(--purple);box-shadow:0 12px 24px #3d28a30d}
+.symbol{width:45px;height:45px;display:grid;place-items:center;color:var(--purple);border-radius:12px;background:var(--light);font-size:23px;font-weight:700}
+.card h3{font-size:18px;margin:17px 0 10px;letter-spacing:-.4px}
+.card p{font-size:14px;margin:7px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--soft);border:1px solid var(--line);padding:7px 10px;border-radius:6px;font-size:12px;color:var(--muted)}
+.more{background:none;border:0;padding:8px 0;color:var(--purple);font-weight:700;font-size:13px}
+.timeline{border-left:2px solid var(--line);margin:34px 0 0 9px;padding-left:35px}
+.job{position:relative;margin-bottom:32px}
+.job:before{content:"";position:absolute;left:-43px;top:4px;border:4px solid var(--bg);border-radius:50%;width:10px;height:10px;background:var(--purple);box-shadow:0 0 0 1px var(--purple)}
+.job h3{font-size:19px;margin:0 0 7px}
+.job time{float:right;font-size:12px;font-weight:600;background:var(--light);color:var(--purple);padding:7px 11px;border-radius:6px}
+.company{font-size:14px;color:var(--purple);font-weight:600}
+.job p{margin:9px 0;font-size:14px;max-width:780px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.filter{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:10px 16px;border-radius:8px;font-size:13px;font-weight:600}
+.filter.on{color:white;background:#4c2bd8;border-color:#4c2bd8}
+.project{padding:0;overflow:hidden}
+.project-body{padding:20px}
+.project-body h3{margin-top:0}
+.project-img{height:155px;display:grid;place-items:center;background:#202747;position:relative;overflow:hidden}
+.project-img svg{width:100%;height:100%}
+.project-img:after{content:attr(data-label);position:absolute;bottom:11px;left:13px;font:10px monospace;letter-spacing:1.5px;color:#d8e1ff}
+.hub{background:#181733;border-radius:20px;padding:38px;color:white}
+.hub h2{color:white}
+.hub .eyebrow{color:#b5a7ff}
+.hub p{color:#bfc3dc}
+.hubgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:23px}
+.topic{background:#ffffff09;border:1px solid #ffffff20;color:white;border-radius:12px;text-align:left;padding:20px;transition:.2s}
+.topic:hover{background:#4c2bd8;transform:translateY(-3px)}
+.topic b{display:block;margin:12px 0 8px;font-size:15px}
+.topic small{color:#c6cbe3;line-height:1.6}
+.topic span{font:13px monospace;color:#b9aaff}
+.edu{display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid var(--line);padding:22px;border-radius:14px}
+.edu h3{margin:0 0 8px;font-size:17px}
+.edu p{margin:0;font-size:14px}
+.contact{text-align:center;background:#4c2bd8;color:white;padding:55px 20px}
+.contact p{color:#e5dfff}
+.contact .btn{background:white;color:#4c2bd8}
+footer{padding:25px 0;font-size:12px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+dialog{background:var(--card);color:var(--ink);width:min(92%,530px);border:1px solid var(--line);border-radius:18px;padding:28px;max-height:85vh;box-shadow:0 20px 90px #0003}
+dialog::backdrop{background:#10132599;backdrop-filter:blur(4px)}
+dialog h2{font-size:25px}
+dialog li{font-size:14px;color:var(--muted);line-height:1.8}
+#close{float:right}
+[hidden]{display:none!important}
+@media(max-width:950px){nav{display:none}.menu{display:block}nav.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--card);padding:22px 6%;border-bottom:1px solid var(--line);box-shadow:0 12px 18px #0001}.hero{gap:25px}.cards,.hubgrid{grid-template-columns:repeat(2,1fr)}.stat{padding:0 14px}.stat b{font-size:17px}}
+@media(max-width:700px){.navbar{height:65px}.hero{grid-template-columns:1fr;padding:42px 5%}.hero h1{font-size:52px}.role{font-size:21px}.art{max-width:480px;width:100%;margin:auto}.strip{grid-template-columns:1fr 1fr;gap:20px 0}.stat:nth-child(2){border:0}.cards{grid-template-columns:1fr}.hubgrid{grid-template-columns:1fr 1fr}.hub{padding:23px 16px}.topic{padding:14px}.topic b{font-size:14px}.topic small{font-size:11px}.job time{float:none;display:inline-block;margin-bottom:10px}.timeline{padding-left:23px}.job:before{left:-31px}.edu{align-items:start;flex-direction:column}section{padding:42px 0}.brand{font-size:16px}.actions .btn{display:none}nav.open{top:65px}.hero p{font-size:14px}.buttons .btn{padding:13px 16px}}
+#cv{width:min(940px,96vw);max-height:94vh;height:94vh;height:94dvh;border:0;padding:0;background:var(--soft);color:var(--ink);border-radius:15px;overflow:hidden}#cv::backdrop{background:#08091cba}body:has(#cv[open]){overflow:hidden}.tools{display:flex;gap:16px;align-items:center;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line);font-size:14px}.tools strong{margin-right:auto}.tools a,.tools button{color:var(--purple);font-weight:600}.pages{height:calc(100% - 66px);overflow:auto;padding:12px;overscroll-behavior:contain}.pages img{display:block;width:100%;margin:0 auto 14px;box-shadow:0 2px 8px #0002}.pages.zoom img{width:155%;min-width:780px}
+
+#cv .tools{min-height:66px}#cv .tools button{border:0;background:transparent}
+@media(max-width:600px){.tools{gap:10px;padding:12px 8px;font-size:13px;justify-content:space-between}.tools strong{display:none}.pages{padding:4px}}
+@media(min-width:951px) and (max-width:1150px){.navbar .actions .btn{display:none}nav{gap:14px}}
+nav.open{max-height:calc(100dvh - 74px);overflow:auto}
+
+@media(max-width:350px){.hubgrid{grid-template-columns:1fr}.brand{font-size:14px}.strip{grid-template-columns:1fr}.stat{border:0}}
+</style>
 </head>
+<body>
+<header>
+<div class="wrap navbar">
+<a href="#home" class="brand"><span class="logo">NS</span>Narendra Singh</a>
+<nav id="nav">
+<a href="#home" class="active-link">Home</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#knowledge">Hub</a>
+<a href="https://narenrasingh.github.io/NarendraSingh/shayri/shayri.html">Poetry</a>
+<a href="https://narenrasingh.github.io/NarendraSingh/electrical-engineering/electrical-engineering.html">Electrical Engineering</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="actions">
+<button class="iconbtn" id="theme" aria-label="Toggle dark mode">☾</button>
+<a href="#contact" class="btn" style="padding:11px 17px">Let's connect ↗</a>
+<button class="iconbtn menu" id="menu" aria-label="Open menu">☰</button>
+</div>
+</div>
+</header>
 
-<body class="light-mode">
-    <header id="resume-header">
-        <nav>
-            <div class="navbar">
-                <div class="nav-container">
-                    <div id="hamburger-lines">
-                        <span class="line line1"></span>
-                        <span class="line line2"></span>
-                        <span class="line line3"></span>
-                    </div>
-                    <ul id="nav-list" class="nav-menu">
-                        <li><a href="#resume-header" class="scroll-links">Home</a></li>
-                        <li><a href="#about" class="scroll-links">About</a></li>
-                        <li><a href="#skills" class="scroll-links">Skills</a></li>
-                        <li><a href="#experience" class="scroll-links">Experience</a></li>
-                        <li><a href="#education" class="scroll-links">Education</a></li>
-                        <li><a href="#portfolio" class="scroll-links">Portfolio</a></li>
-                        <li><a href="./shayri/shayri.html">Poetry</a></li>
-                        <li><a href="electrical-engineering/electrical-engineering.html">Electrical Engineering</a></li>
-                        <li><a href="#contact" class="scroll-links">Contact</a></li>
-                    </ul>
-                    <button id="dark-mode-toggle" class="dark-mode-btn">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                </div>
-            </div>
-        </nav>
-        <div id="social-info">
-            <div class="nav-brand">
-                <h1>Er. Narendra Singh</h1>
-            </div>
-            <ul class="social-icons">
-                <li><a href="https://www.linkedin.com/in/narendra-singh-727b511b1/"><i
-                            class="fa-brands fa-linkedin-in"></i></a></li>
-                <li><a href="https://github.com/narendrasingh95"><i class="fa-brands fa-github"></i></a></li>
-                <li><a href="https://x.com/Narendra_S88885"><i class="fa-brands fa-x-twitter"></i>
-                <li><a href="https://www.instagram.com/thakur_narendra.singh?igsh=cHg5N3luc2NicGIx"><i
-                            class="fa-brands fa-instagram"></i>
-                <li><a href="https://www.facebook.com/profile.php?id=100027620950040"><i
-                            class="fa-brands fa-facebook-f"></i></a></li>
-            </ul>
-        </div>
-    </header>
-    <main id="resume-content">
-        <section id="about" class="mb75">
-            <div id="my-image">
-                <img src="./images/20241219_165900.jpg" alt="Narendra Singh">
-            </div>
-            <p id="content">
-                Er. Narendra Singh | Application Engineer & Full-Stack Developer
-                Hailing from Fatehpur, Uttar Pradesh,
-                ▲ I’m a B.Tech graduate in Electrical and Electronics Engineering,
-                Dr. A.P.J. Abdul Kalam Technical University, Lucknow (CGPA 7.5),
-                ▼ with a passion for innovation. With expertise in PLC Programming,
-                SCADA (Ignition), AutoCAD Electrical, EPLAN Electric P8
-                ● and full-stack development (JavaScript, ReactJS, Node.js, MongoDB),
-                I craft efficient control systems, dynamic web solutions. Beyond engineering,
-                my creativity weaves poetry, Shayri, ▼ let’s connect, build something extraordinary,
-                ▲ together!
-            </p>
-        </section>
-        <section id="skills">
-            <h1 class="section-heading mb75"><span><i class="fa-solid fa-chalkboard-user"></i></span>Skills</h1>
-            <div id="skill-container" class="skills-display">
-                <div class="skills-progress">
-                    <div class="seventy-percent mb-blue" data-skill_level="70">
-                        <div class="skill-name"><span>AutoCAD</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="seventy-percent mb-orange" data-skill_level="70">
-                        <div class="skill-name"><span>AutoCAD Electrical</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="sixty-percent mb-grape" data-skill_level="60">
-                        <div class="skill-name"><span>EPLAN</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="sixty-percent mb-green" data-skill_level="60">
-                        <div class="skill-name"><span>ETap</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="seventy-percent mb-orange" data-skill_level="70">
-                        <div class="skill-name"><span>PLC Programming (Siemens)</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="sixty-five-percent mb-blue" data-skill_level="65">
-                        <div class="skill-name"><span>SCADA (Ignition)</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="sixty-percent mb-grape" data-skill_level="60">
-                        <div class="skill-name"><span>PVsyst</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="sixty-percent mb-green" data-skill_level="60">
-                        <div class="skill-name"><span>Solar Panel Design</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="seventy-percent mb-blue" data-skill_level="70">
-                        <div class="skill-name"><span>MATLAB</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="sixty-five-percent mb-orange" data-skill_level="65">
-                        <div class="skill-name"><span>Simulink</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="fifty-five-percent mb-grape" data-skill_level="55">
-                        <div class="skill-name"><span>Visual Basic</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="fifty-five-percent mb-green" data-skill_level="55">
-                        <div class="skill-name"><span>VB.NET</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="ninety-percent mb-blue" data-skill_level="90">
-                        <div class="skill-name"><span>JavaScript</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="eighty-percent mb-orange" data-skill_level="80">
-                        <div class="skill-name"><span>Python</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="sixty-percent mb-grape" data-skill_level="60">
-                        <div class="skill-name"><span>ReactJS</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="ninety-percent mb-green" data-skill_level="90">
-                        <div class="skill-name"><span>HTML</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="sixty-percent mb-blue" data-skill_level="60">
-                        <div class="skill-name"><span>CSS</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="sixty-five-percent mb-orange" data-skill_level="65">
-                        <div class="skill-name"><span>Node.js</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="sixty-percent mb-grape" data-skill_level="60">
-                        <div class="skill-name"><span>MongoDB</span></div>
-                    </div>
-                </div>
-                <div class="skills-progress">
-                    <div class="fifty-five-percent mb-green" data-skill_level="55">
-                        <div class="skill-name"><span>SQL</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- <section id="experience">
-            <h1 class="section-heading mb75"><span><i class="fa-solid fa-briefcase"></i></span><span>Work Experience</span></h1>
-            <div class="timeline">
-                <div class="timeline-box">
-                    <div class="timeline-content">
-                        <h3>Application Engineer</h3>
-                        <p class="more-left">Axcend Automation and Software Solutions Pvt. Ltd.</p>
-                        <p class="space">Nov 2023 - Present</p>
-                        <p>Designed and implemented control panels and automation systems.</p>
-                        <ul>
-                            <li>Developed electrical schematics and control panel layouts using AutoCAD Electrical.</li>
-                            <li>Programmed PLCs (Siemens) and integrated SCADA (Ignition) for real-time monitoring.</li>
-                            <li>Collaborated on HMI screen designs to enhance user interaction.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-box">
-                    <div class="timeline-content">
-                        <h3>Junior Engineer</h3>
-                        <p class="more-left">Ujjawal System Pvt. Ltd.</p>
-                        <p class="space">July 2023 - October 2023</p>
-                        <p>Focused on substation and switchyard design projects.</p>
-                        <ul>
-                            <li>Prepared single-line diagrams (WTP & LIS) for substations (6.6kV to 765kV) and sized equipment.</li>
-                            <li>Conducted load calculations, cable sizing, and equipment selection including transformers and relays.</li>
-                            <li>Designed WTP and LIS systems, ensuring compliance with industry standards.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-divider">
-                    <div class="timeline-traveller"><i class="fa-solid fa-plane"></i></div>
-                </div>
-            </div>
-        </section> -->
+<main>
+<div class="wrap hero" id="home">
+<div>
+<div class="eyebrow">Electrical engineering portfolio</div>
+<h1>Narendra<br><span>Singh.</span></h1>
+<h2 class="role">Electrical Design &amp;<br>Automation Engineer</h2>
+<p>I design industrial control panels, develop PLC and SCADA systems, and support commissioning for crushers, water infrastructure and building automation.</p>
+<div class="buttons">
+<a class="btn" href="#projects">View my projects ↗</a>
+<button class="btn outline" aria-haspopup="dialog" onclick="showResume()">▤ View résumé</button>
+</div>
+<div class="social">
+<a href="https://www.linkedin.com/in/narendra-singh-727b511b1/" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a href="mailto:narendrasingh995650@gmail.com">Email ↗</a>
+<span>⌖ Fatehpur, India</span>
+</div>
+</div>
 
-        <section id="experience">
-            <h1 class="section-heading mb75"><span><i class="fa-solid fa-briefcase"></i></span><span>Work
-                    Experience</span></h1>
-            <div class="timeline">
-                <div class="timeline-box">
-                    <div class="timeline-content">
-                        <h3>Electrical Design & Automation Engineer</h3>
-                        <p class="more-left">Future Tech Design Solution (Deputed: Etrack Crushers)</p>
-                        <p class="space">April 2026 - Present</p>
-                        <p>Prepared MCC/PCC panel specifications, Power Schematics, Control Schematics, GA Drawings, and
-                            cable schedules for industrial crusher
-                            control systems using EPLAN Electric P8 — compliant with IEC 61439 and UL508A standards.</p>
-                        <ul>
-                            <li>Prepared detailed electrical BOQ/MTO and managed component selection for switchgear,
-                                VFDs, motors, and protection devices;
-                                supported vendor technical evaluation and approval process. </li>
-                            <li>Prepared earthing and lightning protection layouts and load lists for LT distribution
-                                systems; performed cable sizing and power
-                                consumption calculations.</li>
-                            <li>Executed installation, testing, and commissioning of LT panels, MCCs, and VFD-driven
-                                motor systems; prepared as-built documents and
-                                commissioning reports for final project dossiers. </li>
-                            <li>Coordinated with mechanical and civil teams during project execution; provided technical
-                                support during erection and troubleshooting of
-                                field devices and drives. </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-box">
-                    <div class="timeline-content">
-                        <h3>Application Engineer</h3>
-                        <p class="more-left">Axcend Automation and Software Solution Pvt. Ltd</p>
-                        <p class="space">Nov 2023 - March 2026</p>
-                        <p>Lead electrical design and automation workflows for critical infrastructure including Data
-                            Centers, Building Automation Systems (BAS), and Utility Water Management[cite: 18].</p>
-                        <ul>
-                            <li>Develop detailed electrical schematic diagrams for control panels, including wiring
-                                layouts, terminal connections, and power distribution.</li>
-                            <li>Design robust System and Network Architectures with appropriate industrial communication
-                                protocols.</li>
-                            <li>Execute PLC Programming (Siemens) and SCADA System Design (Ignition) to optimize system
-                                performance.</li>
-                            <li>Collaborate with cross-functional teams to ensure designs meet safety standards and
-                                client specifications.</li>
-                        </ul>
-                    </div>
-                </div>
+<div class="art"><img src="ns-profile/portrait.webp" alt="Narendra Singh" fetchpriority="high">
+</div>
+</div>
 
-                <div class="timeline-box">
-                    <div class="timeline-content">
-                        <h3>Junior Engineer</h3>
-                        <p class="more-left">Ujjawal System Pvt. Ltd</p>
-                        <p class="space">July 2023 - Nov 2023</p>
-                        <p>Executed Substation Design including Water Treatment Plants (WTP), Lift Irrigation Schemes
-                            (LIS), and Switchyards.</p>
-                        <ul>
-                            <li>Prepared comprehensive Single Line Diagrams (SLD) for high-voltage systems ranging from
-                                6.6kV to 765kV.</li>
-                            <li>Performed critical calculations for Transformer Sizing, Relay Selection, and Equipment
-                                Sizing.</li>
-                            <li>Managed Cable Scheduling and sizing for complex electrical networks.</li>
-                        </ul>
-                    </div>
-                </div>
+<div class="wrap">
+<div class="strip">
+<div class="stat"><b>EPLAN P8</b><small>Electrical schematics</small></div>
+<div class="stat"><b>Siemens PLC</b><small>Industrial automation</small></div>
+<div class="stat"><b>Ignition SCADA</b><small>Process monitoring</small></div>
+<div class="stat"><b>MCC / PCC</b><small>Control panel design</small></div>
+</div>
+</div>
 
-                <div class="timeline-box">
-                    <div class="timeline-content">
-                        <h3>Electrical Trainee Engineer</h3>
-                        <p class="more-left">D Hub Engineers Pvt. Ltd</p>
-                        <p class="space">Feb 2022 - Nov 2022</p>
-                        <p>Assisted in the design of electrical systems and safety protocols.</p>
-                        <ul>
-                            <li>Designed electrical lighting systems and Single Line Diagrams using AutoCAD Electrical.
-                            </li>
-                            <li>Conducted technical calculations including Lumen/Flux analysis for lighting and load
-                                calculations for distribution systems.</li>
-                            <li>Assisted in the design of Lightning Protection systems to ensure facility safety.</li>
-                        </ul>
-                    </div>
-                </div>
+<section id="skills">
+<div class="wrap">
+<div class="eyebrow">01 / Expertise</div>
+<h2>Technical skills</h2>
+<p class="intro">From electrical drawings to industrial automation and web applications.</p>
+<div class="cards" id="skillsList"></div>
+</div>
+</section>
 
-                <div class="timeline-divider">
-                    <div class="timeline-traveller"><i class="fa-solid fa-plane"></i></div>
-                </div>
-            </div>
-        </section>
+<section id="experience" class="soft">
+<div class="wrap">
+<div class="eyebrow">02 / Career</div>
+<h2>Work experience</h2>
+<div class="timeline">
+<div class="job">
+<time>Apr 2026 – Present</time>
+<h3>Electrical Design &amp; Automation Engineer</h3>
+<div class="company">Future Tech Design Solution · Etrack Crushers</div>
+<p>Electrical schematics, MCC/PCC specifications, component selection, cable schedules and commissioning support for industrial crusher systems.</p>
+<div class="chips"><span class="chip">EPLAN P8</span><span class="chip">VFD</span><span class="chip">Switchgear</span></div>
+</div>
+<div class="job">
+<time>Nov 2023 – Mar 2026</time>
+<h3>Application Engineer</h3>
+<div class="company">Axcend Automation and Software Solution Pvt. Ltd.</div>
+<p>Designed electrical control systems for data centers, building automation and water management. Worked on PLC programming, SCADA and industrial network architecture.</p>
+</div>
+<div class="job">
+<time>Jul 2023 – Nov 2023</time>
+<h3>Junior Engineer</h3>
+<div class="company">Ujjawal System Pvt. Ltd.</div>
+<p>Prepared single-line diagrams, equipment sizing calculations and cable schedules for substations, water treatment and irrigation projects.</p>
+</div>
+<div class="job">
+<time>Feb 2022 – Nov 2022</time>
+<h3>Electrical Trainee Engineer</h3>
+<div class="company">D Hub Engineers Pvt. Ltd.</div>
+<p>Supported lighting layouts, load calculations and electrical protection drawings using AutoCAD Electrical.</p>
+</div>
+</div>
+</div>
+</section>
 
+<section id="projects">
+<div class="wrap">
+<div class="eyebrow">03 / Portfolio</div>
+<h2>Selected projects</h2>
+<div class="filters">
+<button class="filter on" data-filter="all">All projects</button>
+<button class="filter" data-filter="electrical">Electrical Design</button>
+<button class="filter" data-filter="automation">Automation</button>
+<button class="filter" data-filter="web">Web Development</button>
+</div>
+<div id="projectList" class="cards"></div>
+</div>
+</section>
 
+<section id="knowledge" class="soft">
+<div class="wrap">
+<div class="hub">
+<div class="eyebrow">04 / Learn & explore</div>
+<h2>Electrical Engineering Hub</h2>
+<p>Practical concepts, engineering calculations and interview preparation in one place.</p>
+<div class="hubgrid" id="topics"></div>
+</div>
+</div>
+</section>
 
-        <section id="education">
-            <h1 class="section-heading mb75"><span><i
-                        class="fa-solid fa-graduation-cap"></i></span><span>Education</span></h1>
-            <div class="timeline">
-                <div class="timeline-box">
-                    <div class="timeline-content">
-                        <h3>B.Tech in Electrical and Electronics Engineering</h3>
-                        <p class="more-left">Dr. A.P.J. Abdul Kalam Technical University, UP</p>
-                        <p class="space">July 2018 - June 2022</p>
-                        <p>CGPA: 7.5</p>
-                    </div>
-                </div>
-                <div class="timeline-box">
-                    <div class="timeline-content">
-                        <h3>Class XII</h3>
-                        <p class="more-left">A.S. Inter College, Fatehpur, UP</p>
-                        <p class="space">July 2016 - June 2018</p>
-                        <p>Percentage: 65%</p>
-                    </div>
-                </div>
-                <div class="timeline-box">
-                    <div class="timeline-content">
-                        <h3>High School</h3>
-                        <p class="more-left">Sri 108 N.N.M.J.M. Inter College, Fatehpur, UP</p>
-                        <p class="space">July 2014 - June 2016</p>
-                        <p>Percentage: 75%</p>
-                    </div>
-                </div>
-                <div class="timeline-divider edu-divider">
-                    <div class="timeline-traveller"><i class="fa-solid fa-car-side"></i></div>
-                </div>
-            </div>
-        </section>
-        <section id="portfolio">
-            <h1 class="section-heading mb75"><span><i class="fa-solid fa-list"></i></span><span>Portfolio</span></h1>
-            <div class="portfolio-display">
-                <div class="project-item">
-                    <figure class="project-img">
-                        <img src="https://ninjasfiles.s3.amazonaws.com/asset_0000000000000025_1550237330_codezen_2.png"
-                            alt="Employee Review System">
-                        <figcaption class="portfolio-details">
-                            <h3>Employee Review System</h3>
-                            <p>A dynamic full-stack web app built with ReactJS, Node.js, and MongoDB to streamline
-                                employee performance reviews.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-                <div class="project-item">
-                    <figure class="project-img">
-                        <img src="https://ninjasfiles.s3.amazonaws.com/asset_0000000000000024_1550237299_codezen.png"
-                            alt="To-Do App">
-                        <figcaption class="portfolio-details">
-                            <h3>To-Do App</h3>
-                            <p>A sleek task manager featuring add and edit functionalities, crafted with JavaScript,
-                                HTML, and CSS.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-                <div class="project-item">
-                    <figure class="project-img">
-                        <img src="https://ninjasfiles.s3.amazonaws.com/asset_0000000000000025_1550237330_codezen_2.png"
-                            alt="SCADA Dashboard">
-                        <figcaption class="portfolio-details">
-                            <h3>SCADA Dashboard</h3>
-                            <p>A cutting-edge prototype using Ignition SCADA for real-time industrial monitoring,
-                                developed during my training.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-                <div class="project-item">
-                    <figure class="project-img">
-                        <img src="https://ninjasfiles.s3.amazonaws.com/asset_0000000000000024_1550237299_codezen.png"
-                            alt="Solar Panel Design">
-                        <figcaption class="portfolio-details">
-                            <h3>Solar Panel Design</h3>
-                            <p>An optimized simulation project using PVsyst to enhance solar energy efficiency.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-                <div class="project-item">
-                    <figure class="project-img">
-                        <img src="https://ninjasfiles.s3.amazonaws.com/asset_0000000000000025_1550237330_codezen_2.png"
-                            alt="Control Panel Schematic">
-                        <figcaption class="portfolio-details">
-                            <h3>Control Panel Schematic</h3>
-                            <p>A precise AutoCAD Electrical design for industrial control systems, showcasing my
-                                engineering skills.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-                <div class="project-item">
-                    <figure class="project-img">
-                        <img src="https://ninjasfiles.s3.amazonaws.com/asset_0000000000000024_1550237299_codezen.png"
-                            alt="Portfolio Website">
-                        <figcaption class="portfolio-details">
-                            <h3>Portfolio Website</h3>
-                            <p>This very site! A responsive showcase of my skills and projects, built with HTML, CSS,
-                                and JavaScript.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-        <section id="contact">
-            <h1 class="section-heading mb75 footer">
-                <span><i class="fa-solid fa-address-card"></i></span><span>Contact</span>
-            </h1>
-            <div id="main-content">
-                <div id="form-align">
-                    <form>
-                        <label for="name"></label>
-                        <input type="text" placeholder="Your Name" id="name" name="Name"><br />
-                        <hr />
-                        <label for="email"></label>
-                        <input type="email" id="email" name="Email" placeholder="Your Email"><br />
-                        <hr />
-                        <textarea name="message" id="message" placeholder="Message" cols="10" rows="3"
-                            class="text-area"></textarea><br />
-                        <hr />
-                        <button type="submit" class="form-btn">Send Message</button>
-                    </form>
-                </div>
-                <div id="info">
-                    <h3 class="gap">Get In Touch</h3>
-                    <p class="gap">Connect with me for website development or electrical design assistance.</p>
-                    <h3 class="gap">My Address</h3>
-                    <p class="gap space"><span><i class="fa-solid fa-location-dot"></i></span><span>Fatehpur (UP),
-                            India</span></p>
-                    <p class="gap space"><span><i class="fa-solid fa-mobile-screen"></i></span><span>9996507715</span>
-                    </p>
-                    <p class="gap space"><span><i
-                                class="fa-solid fa-envelope"></i></span><span>narendrasingh995650@gmail.com</span></p>
-                </div>
-            </div>
-            <div>
-                <ul class="social-icons">
-                    <li><a href="https://www.linkedin.com/in/narendra-singh-727b511b1/"><i
-                                class="fa-brands fa-linkedin-in"></i></a></li>
-                    <li><a href="https://github.com/narendrasingh95"><i class="fa-brands fa-github"></i></a></li>
-                    <li><a href="https://www.facebook.com/profile.php?id=100027620950040"><i
-                                class="fa-brands fa-facebook-f"></i></a></li>
-                </ul>
-            </div>
-        </section>
-    </main>
-    <script src="app.js"></script>
+<section id="education">
+<div class="wrap">
+<div class="eyebrow">05 / Education</div>
+<h2>Academic background</h2>
+<div class="edu">
+<div><h3>B.Tech in Electrical &amp; Electronics Engineering</h3><p>Dr. A.P.J. Abdul Kalam Technical University, Uttar Pradesh</p></div>
+<div class="chip">2018 – 2022 · CGPA 7.5</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Let's work together.</h2>
+<p>For electrical design, automation and development opportunities.</p>
+<a href="mailto:narendrasingh995650@gmail.com" class="btn">Send me an email ↗</a>
+</section>
+</main>
+<footer><div class="wrap"><span>© Narendra Singh · Electrical Design &amp; Automation</span><a href="#home">Back to top ↑</a></div></footer>
+
+<dialog id="modal">
+<button id="close" class="iconbtn" aria-label="Close">×</button>
+<div id="modalContent"></div>
+</dialog>
+
+<dialog id="cv" aria-labelledby="cvTitle"><div class="tools"><strong id="cvTitle">Narendra Singh · Résumé</strong><button id="zoom" aria-pressed="false">Zoom +</button><a id="openPdf" target="_blank" rel="noopener" href="ns-profile/Narendra-Singh-Resume.pdf">Open PDF ↗</a><a id="save" download="Narendra-Singh-Resume.pdf" href="ns-profile/Narendra-Singh-Resume.pdf">Download</a><button class="iconbtn" aria-label="Close résumé" id="dismiss" autofocus>×</button></div>
+<div class="pages" tabindex="0" aria-label="Two-page résumé preview"><img src="ns-profile/resume-1.jpg" alt="Résumé page 1. Summary, skills and electrical design experience."><img src="ns-profile/resume-2.jpg" alt="Résumé page 2. Earlier roles, key projects, education, certificates and languages."></div></dialog>
+<script>
+const cv=document.querySelector('#cv'),pages=cv.querySelector('.pages'),zoom=document.querySelector('#zoom');
+const pdf=document.querySelector('#openPdf');
+if(pdf.href.startsWith('data:')){
+const bytes=Uint8Array.from(atob(pdf.href.split(',')[1]),c=>c.charCodeAt(0));
+pdf.href=document.querySelector('#save').href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+}
+function showResume(){cv.showModal();pages.scrollTop=pages.scrollLeft=0}
+document.querySelector('#dismiss').onclick=()=>cv.close();
+cv.onclick=e=>{if(e.target===cv)cv.close()};
+zoom.onclick=()=>{const big=pages.classList.toggle('zoom');zoom.textContent=big?'Fit width':'Zoom +';zoom.setAttribute('aria-pressed',big)};
+
+const get=id=>document.getElementById(id);
+get('theme').onclick=()=>{
+ document.body.classList.toggle('dark');
+ get('theme').textContent=document.body.classList.contains('dark')?'☀':'☾';
+};
+get('menu').onclick=()=>get('nav').classList.toggle('open');
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>get('nav').classList.remove('open'));
+function show(title,content){
+ get('modalContent').innerHTML='<h2>'+title+'</h2>'+content;
+ get('modal').showModal();
+}
+get('close').onclick=()=>get('modal').close();
+const skills=[
+ ['ϟ','Electrical Design',['EPLAN P8','AutoCAD Electrical','MCC / PCC','SLD','Cable sizing','GA drawings']],
+ ['⌘','Industrial Automation',['Siemens PLC','Ignition SCADA','VFD','I/O mapping','Industrial networks']],
+ ['∑','Engineering Software',['ETAP','MATLAB','Simulink','PVsyst','AutoCAD']],
+ ['〈〉','Web Development',['HTML','CSS','JavaScript','ReactJS','Node.js']],
+ ['▤','Programming & Data',['Python','SQL','MongoDB','Visual Basic','VB.NET']],
+ ['⚙','Project Engineering',['BOQ / MTO','Component selection','Testing','Commissioning','Documentation']]
+];
+get('skillsList').innerHTML=skills.map(s=>`<article class="card"><div class="symbol">${s[0]}</div><h3>${s[1]}</h3><div class="chips">${s[2].map(t=>`<span class="chip">${t}</span>`).join('')}</div></article>`).join('');
+const projects=[
+ ['Crusher control systems','electrical','MCC / PCC','Panel specifications, power and control schematics, VFD integration and cable schedules.'],
+ ['SCADA dashboard','automation','IGNITION SCADA','A training prototype for real-time industrial process monitoring using Ignition SCADA.'],
+ ['Electrical control schematics','electrical','AUTOCAD ELECTRICAL','Industrial control circuit drawings and field wiring documentation.'],
+ ['Solar panel design','electrical','PVsyst','A solar energy simulation project using PVsyst.'],
+ ['Employee review system','web','REACT / NODE.JS','Full-stack web application for managing employee performance reviews.'],
+ ['To-do application','web','JAVASCRIPT','Task management interface with add and edit functionality.']
+];
+function artwork(i){
+let s='';
+if(i===0){
+ for(let x=65;x<250;x+=63){
+ s+=`<rect x="${x}" y="15" width="60" height="108" rx="3" fill="#455478" stroke="#a9b8de"/><rect x="${x+7}" y="25" width="46" height="22" rx="2" fill="#151e38"/><rect x="${x+12}" y="30" width="24" height="12" fill="#53d4be"/><circle cx="${x+43}" cy="37" r="3" fill="#e7a456"/><rect x="${x+9}" y="55" width="42" height="52" fill="#263452"/>`;
+ for(let j=0;j<5;j++)s+=`<path d="M${x+14} ${62+j*9} h32" stroke="#8999c0" stroke-width="3"/>`;
+ }
+}else if(i===1){
+ s='<rect x="32" y="15" width="236" height="108" rx="6" fill="#111d35" stroke="#697a9f"/><rect x="43" y="25" width="214" height="13" fill="#393d68"/>';
+ for(let j=0;j<3;j++)s+=`<rect x="${43+j*73}" y="47" width="64" height="26" rx="3" fill="#233b5c"/><text x="${75+j*73}" y="64" fill="#6fe8ce" font-size="11" text-anchor="middle">${[50,24,1470][j]}</text>`;
+ s+='<path d="M44 107L67 96L87 106L111 85L131 98L157 84L179 90L198 81L220 94L252 84" fill="none" stroke="#6fe8ce" stroke-width="2"/>';
+}else if(i===2){
+ s='<g fill="none" stroke="#bdcaff" stroke-width="1.6"><path d="M52 22H248M52 118H248M75 22V42M67 42H83M67 49H83M75 49V69H126V86M126 105V118M180 22V44M171 44L189 53M180 53V69H126M227 22V88M227 104V118"/><rect x="115" y="86" width="22" height="19"/><circle cx="227" cy="96" r="8"/><path d="M221 90L233 102M233 90L221 102"/></g><g font-size="10" fill="#69e0c4"><text x="84" y="40">S1</text><text x="189" y="40">K1</text><text x="142" y="100">KM1</text><text x="230" y="82">H1</text></g>';
+}else if(i===3){
+ s='<circle cx="235" cy="32" r="17" fill="#ffcc71"/><path d="M40 108L82 29H235L193 108Z" fill="#4e66aa" stroke="#a6c7ff" stroke-width="2"/>';
+ for(let j=1;j<5;j++)s+=`<path d="M${40+j*30.6} 108L${82+j*30.6} 29" stroke="#95c1fd"/>`;
+ for(let j=1;j<4;j++)s+=`<path d="M${40+j*10.5} ${108-j*19.75}h153" stroke="#95c1fd"/>`;
+}else{
+ s='<rect x="48" y="14" width="204" height="108" rx="6" fill="#e9eaff"/><path d="M48 30H252" stroke="#acb2d2"/><circle cx="58" cy="22" r="2.5" fill="#f67474"/><circle cx="67" cy="22" r="2.5" fill="#e5bc58"/><circle cx="76" cy="22" r="2.5" fill="#58bd8b"/>';
+ for(let j=0;j<4;j++)s+=`<rect x="63" y="${40+j*19}" width="${i===4?40:12}" height="12" rx="2" fill="#816bea"/><rect x="${i===4?111:84}" y="${43+j*19}" width="${95-j*8}" height="5" rx="2" fill="#a2adca"/>`;
+}
+return `<svg viewBox="0 0 300 155" aria-hidden="true">${s}</svg>`;
+}
+get('projectList').innerHTML=projects.map((p,i)=>`<article class="card project" data-category="${p[1]}"><div class="project-img" data-label="${p[2]}">${artwork(i)}</div><div class="project-body"><h3>${p[0]}</h3><p>${p[3]}</p><button class="more" onclick="openProject(${i})">View details ↗</button></div></article>`).join('');
+function openProject(i){
+let p=projects[i];show(p[0],`<div class="project-img">${artwork(i)}</div><p>${p[3]}</p><span class="chip">${p[2]}</span><p>Illustrative project graphic. Original project documentation is not included in this preview.</p>`);
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.project').forEach(x=>x.hidden=b.dataset.filter!=='all'&&x.dataset.category!==b.dataset.filter);
+});
+const topics=[
+ ['Control Panel Design','MCC, PCC, relay logic and wiring','A motor feeder typically includes short-circuit protection, switching equipment and motor overload protection. Review the power diagram, control circuit, terminals and component ratings together.'],
+ ['VFD Engineering','Acceleration, HD and ND ratings','Heavy duty and normal duty describe different continuous-current and overload ratings. Check the actual load, motor nameplate and drive catalogue before selecting a model.'],
+ ['PLC & Automation','DI, DO, AI, AO and feedback','A start push button sends a signal to a digital input. The CPU evaluates the programmed permissives and commands a digital output. A contactor auxiliary contact confirms contactor operation. A separate sensor may be needed to confirm motor rotation.'],
+ ['Electrical Calculators','Motor torque and ramp time','calculator'],
+ ['Industrial Networks','Modbus, PROFINET and switches','Modbus TCP uses Ethernet and a client-server model. Modbus RTU commonly uses RS-485. Managed switches can provide port diagnostics, VLANs and network redundancy features.'],
+ ['Interview Preparation','Practical technical questions','What happens when a motor start command is active but feedback is missing? Check the commanded state, permissives, protection status, contactor or drive diagnostics and feedback circuit.']
+];
+get('topics').innerHTML=topics.map((t,i)=>`<button class="topic" onclick="openTopic(${i})"><span>0${i+1}　↗</span><b>${t[0]}</b><small>${t[1]}</small></button>`).join('');
+function openTopic(i){
+ const t=topics[i];
+ if(i===3){location.href='https://narenrasingh.github.io/NarendraSingh/electrical-engineering/control-panel-design.html#vfd';return}
+ show(t[0],`<p>${t[2]}</p>`+(i===1?'<a class="btn" href="https://narenrasingh.github.io/NarendraSingh/electrical-engineering/control-panel-design.html#vfd">Open VFD calculator ↗</a>':''));
+}
+</script>
 </body>
-
 </html>
