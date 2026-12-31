@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+    <script src="https://kit.fontawesome.com/a429e5bfb6.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="electrical-engineering.css">
+    <link rel="icon" type="image/png"
+        href="https://uxwing.com/wp-content/themes/uxwing/download/44-hand-gestures/good.png">
+    <title>Electrical Engineering - Narendra Singh</title>
+    <style>
+        .faq-toggle {
+            background: none;
+            border: none;
+            color: #007BFF;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px 0;
+        }
+
+        .faq-toggle:hover {
+            text-decoration: underline;
+        }
+
+        .faq-answer {
+            margin-top: 5px;
+            margin-bottom: 15px;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+    <header id="ee-header">
+        <div id="hamburger-lines">
+            <span class="line line1"></span>
+            <span class="line line2"></span>
+            <span class="line line3"></span>
+        </div>
+        <nav id="ee-nav" class="hidden">
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="electrical-calculator.html">Electrical Calculator</a></li>
+                <li><a href="control-panel-design.html">Control Panel Design</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="ee-content">
+        <section id="electrical-engineering">
+            <h1 class="section-heading mb75">
+                <span><i class="fa-solid fa-bolt"></i></span>
+                <span>Electrical Engineering</span>
+            </h1>
+
+            <div class="electrical-content" style="display: flex; flex-wrap: wrap; gap: 20px;">
+                <!-- Power Systems Section -->
+                <div class="power-systems" style="flex: 1; min-width: 300px;">
+                    <h2>Power Systems</h2>
+                    <h3>Power System FAQs</h3>
+                    <ul class="toc">
+                        <li>
+                            <button class="faq-toggle">What is Load Factor?</button>
+                            <p class="faq-answer" style="display: none;">Load Factor is the ratio of actual energy used
+                                over a period of time to the maximum possible energy that could have been used in the
+                                same time.</p>
+                        </li>
+                        <li>
+                            <button class="faq-toggle">What is Diversity Factor?</button>
+                            <p class="faq-answer" style="display: none;">Diversity Factor is the ratio of the sum of
+                                individual maximum demands to the maximum demand of the whole system.</p>
+                        </li>
+                        <li>
+                            <button class="faq-toggle">What is Safety Factor?</button>
+                            <p class="faq-answer" style="display: none;">Safety Factor is a multiplier applied to design
+                                load to account for uncertainties.</p>
+                        </li>
+                        <li>
+                            <button class="faq-toggle">What is a Soft Starter?</button>
+                            <div class="faq-answer" style="display: none;">
+                                <p>A <b>Soft Starter</b> is an electronic device that reduces the starting current and
+                                    torque of an AC induction motor by gradually increasing the voltage during startup.
+                                </p>
+
+
+
+                                <p><b>⚡ How it Works:</b> It uses SCRs (Silicon Controlled Rectifiers) to ramp up
+                                    voltage. Once the motor reaches full speed, a bypass contactor typically closes to
+                                    save energy.</p>
+
+                                <p><b>🚀 Soft Starter vs VFD (Key Differences):</b></p>
+                                <table border="1"
+                                    style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem;">
+                                    <tr style="background-color: #f8f9fa;">
+                                        <th style="padding: 5px;">Feature</th>
+                                        <th style="padding: 5px;">Soft Starter</th>
+                                        <th style="padding: 5px;">VFD</th>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 5px;">Speed Control</td>
+                                        <td style="padding: 5px;">❌ No (Only Start/Stop)</td>
+                                        <td style="padding: 5px;">✅ Yes (Full Control)</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 5px;">Cost</td>
+                                        <td style="padding: 5px;">Low</td>
+                                        <td style="padding: 5px;">High</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 5px;">Primary Use</td>
+                                        <td style="padding: 5px;">Reduce Inrush Current</td>
+                                        <td style="padding: 5px;">Process Automation</td>
+                                    </tr>
+                                </table>
+
+                                <p style="margin-top: 10px;"><b>🎯 One-Line Interview Ans:</b> "A soft starter reduces
+                                    mechanical stress and starting current by ramping up voltage, but unlike a VFD, it
+                                    cannot control motor speed once the motor is running."</p>
+                            </div>
+                        </li>
+                        <li>
+                            <button class="faq-toggle">What is an SCR (Silicon Controlled Rectifier)?</button>
+                            <div class="faq-answer" style="display: none;">
+                                <p>An <b>SCR</b> is a power electronic semiconductor device used to control and switch
+                                    high voltage and high current. It acts like a controlled diode that conducts only
+                                    when the gate is triggered.
+                                    <b>Use To control and switch high voltage and high current of Soft-Starters.
+                                    Soft-Starters use 6 SCRs(2 SCR per phase) SCR behave like a diode with gate I/P that allow control of conduction.
+                                    It widely use to AC  voltage control because firing angle can adjusted to regulate output voltage.</b>
+                                
+                                </p>
+
+
+
+                                <p><b>⚡ How it Works:</b></p>
+                                <ol style="padding-left: 20px; list-style-type: decimal;">
+                                    <li>1. <b>Terminals:</b> It has three terminals: Anode (A), Cathode (K), and Gate
+                                        (G).</li>
+                                    <li>2. <b>Triggering:</b> A small pulse to the Gate turns the SCR ON.</li>
+                                    <li>3. <b>Commutation:</b> Once ON, it stays ON until the current drops to zero.
+                                    </li>
+                                </ol>
+
+                                <p><b>🚀 Why SCRs are used in Soft Starters:</b></p>
+                                <p>Soft starters use 6 SCRs (two per phase in back-to-back configuration) to reduce
+                                    starting voltage. By firing SCRs at different angles of the AC waveform, the starter
+                                    gradually increases the voltage for smooth motor acceleration.</p>
+
+                                <p><b>📊 Device Comparison:</b></p>
+                                <table border="1"
+                                    style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem;">
+                                    <tr style="background-color: #f8f9fa;">
+                                        <th style="padding: 5px;">Device</th>
+                                        <th style="padding: 5px;">Primary Use</th>
+                                        <th style="padding: 5px;">Switching Type</th>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 5px;"><b>SCR</b></td>
+                                        <td style="padding: 5px;">Soft Starters, Rectifiers</td>
+                                        <td style="padding: 5px;">Unidirectional</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 5px;"><b>TRIAC</b></td>
+                                        <td style="padding: 5px;">Light Dimmers, Small AC loads</td>
+                                        <td style="padding: 5px;">Bidirectional</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 5px;"><b>IGBT</b></td>
+                                        <td style="padding: 5px;">VFDs, High-speed switching</td>
+                                        <td style="padding: 5px;">High-frequency</td>
+                                    </tr>
+                                </table>
+
+                                <p style="margin-top: 10px;"><b>🎯 Interview Ans:</b> "An SCR is a high-power
+                                    semiconductor used to control AC voltage by adjusting the firing angle. While Soft
+                                    Starters use SCRs for voltage ramping, VFDs typically use IGBTs for frequency
+                                    control."</p>
+                            </div>
+                        </li>
+                        <li>
+                            <button class="faq-toggle">What is a DOL Starter and how is it designed for a
+                                motor?</button>
+                            <div class="faq-answer" style="display: none;">
+                                <p>A <b>Direct-On-Line (DOL) starter</b> is the simplest motor Starter, where the
+                                    motor is directly connected to the full supply voltage through a contactor and
+                                    overload protection.
+                                    It consist of connector,overload Relay, and start/stop pushbuttons.
+                                    It is widely used for industrial motors, pumps, and fans.
+                                    When You Press Start Button ,Contactor will close and motor is directly connected
+                                    to the supply
+                                    Voltage.This Cause Motor Draw high inrush Current(6 to 8 time full load current )
+                                    for short time untill motor not reaches
+                                    its Rated Speed.
+                                </p>
+
+                                <p><strong>1. Main Components of a DOL Starter:</strong></p>
+                                <ol style="padding-left: 20px; list-style-type: decimal;">
+                                    <li>1. <b>MCB / MCCB:</b> Protects against short-circuits and isolates the power
+                                        supply.</li>
+                                    <li>2. <b>Contactor:</b> An electrically controlled switch that connects the motor
+                                        to power.</li>
+                                    <li>3. <b>Overload Relay (OLR):</b> Trips the circuit when the motor current exceeds
+                                        its rated value.</li>
+                                    <li>4. <b>Control Elements:</b> Start Push Button (NO), Stop Push Button (NC), and
+                                        Auxiliary Contacts for the holding circuit.</li>
+                                </ol>
+
+
+
+                                <p><strong>2. Starting Characteristics (Current & Torque):</strong></p>
+                                <p>The major disadvantage of DOL is the high inrush current. The formula for starting
+                                    current is:</p>
+                                <p style="text-align: center; background: #f4f4f4; padding: 10px; border-radius: 5px;">
+                                    $$I_{start} = 6 \text{ to } 8 \times I_{rated}$$
+                                </p>
+                                <p>Starting torque is high because it is proportional to the square of the voltage: $$T
+                                    \propto V^2$$. This makes DOL ideal for pumps, compressors, and crushers.</p>
+
+                                <p><strong>3. Selection Guide (DOL vs. Star-Delta vs. VFD):</strong></p>
+                                <table border="1"
+                                    style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem;">
+                                    <tr style="background-color: #f8f9fa;">
+                                        <th>Power Limit</th>
+                                        <th>Starter Type</th>
+                                        <th>Voltage Applied</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Up to 5 HP</td>
+                                        <td><b>DOL Starter</b></td>
+                                        <td>Full Voltage</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5 – 15 HP</td>
+                                        <td>Star-Delta Starter</td>
+                                        <td>Reduced (1/&radic;3)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Above 15 HP</td>
+                                        <td>Soft Starter / VFD</td>
+                                        <td>Controlled Ramp</td>
+                                    </tr>
+                                </table>
+
+                                <p><strong>4. Selection Example (15 kW Motor):</strong></p>
+                                <ol style="padding-left: 20px; list-style-type: decimal;">
+                                    <li>1. <b>Current Calculation:</b> $$I = \frac{P}{\sqrt{3} \times V \times PF \times
+                                        \eta}$$</li>
+                                    <li>2. <b>Assume:</b> 415V, 0.85 PF, 0.9 Efficiency → $I \approx 28\text{ A}$.</li>
+                                    <li>3. <b>Selection:</b> Select a 32A or 40A Contactor to handle the load safely.
+                                    </li>
+                                </ol>
+
+                                <p><strong>5. Protective Functions:</strong></p>
+                                <ul style="list-style: none; padding-left: 10px;">
+                                    <li>⭐ <b>Phase Failure Relay:</b> Protects against single-phasing.</li>
+                                    <li>⭐ <b>Earth Fault Relay:</b> Protection against leakage current.</li>
+                                    <li>⭐ <b>Interlocking:</b> Prevents accidental restarts after power failure (3-Wire
+                                        Control).</li>
+                                </ul>
+
+                                <p class="highlight-q"><b>Interview One-Line Answer:</b> "A DOL starter connects a motor
+                                    directly to the grid, providing full torque but high inrush current; it is typically
+                                    used for motors up to 5 HP where the grid can handle the starting surge."</p>
+                            </div>
+                        </li>
+                        <li>
+                            <button class="faq-toggle">What is a Star–Delta Starter and why is it preferred for
+                                medium motors?</button>
+                            <div class="faq-answer" style="display: none;">
+                                <p>A <b>Star–Delta starter</b> is a motor starting technique where the motor initially
+                                    runs in a star configuration to reduce the starting current, and after a preset
+                                    time, it switches to a delta configuration to run at full voltage and rated power.
+                                    Used To reduce starting current of Induction Motor.
+                                    IM Draw 6-8 time FLC during starting,Star-Delta Reduce by 1/3.
+                                    Star-Delta Reduce the starting current of IM by starting the motor in star and when Motor acheive his rated
+                                    speed It shift to delta using Timer and interlock contactors.
+                                    Each winding now Get full line voltage for normal Operation.
+                                </p>
+
+                                <p><strong>1. Why Star–Delta is Necessary:</strong></p>
+                                <p>Starting a motor directly (DOL) causes a high inrush current ($$I_{start} = 6-8
+                                    \times I_{rated}$$), leading to voltage dips and mechanical stress. Star–Delta
+                                    reduces this starting current to approximately:</p>
+                                <p style="text-align: center; background: #f4f4f4; padding: 10px; border-radius: 5px;">
+                                    $$I_{start} = \frac{1}{3} \times I_{DOL}$$
+                                </p>
+
+
+
+                                <p><strong>2. Main Components of the Panel:</strong></p>
+                                <ol style="padding-left: 20px; list-style-type: decimal;">
+                                    <li>1. <b>MCCB / MCB:</b> Provides short-circuit protection.</li>
+                                    <li>2. <b>Three Contactors:</b> Main Contactor (KM1), Star Contactor (KM2), and
+                                        Delta Contactor (KM3).</li>
+                                    <li>3. <b>Timer:</b> Controls the precise switching time from Star to Delta once the
+                                        motor reaches ~80–90% speed.</li>
+                                    <li>4. <b>Overload Relay:</b> Protects the motor windings from continuous
+                                        overcurrent.</li>
+                                </ol>
+
+                                <p><strong>3. Working Principle (Step-by-Step):</strong></p>
+                                <ol style="padding-left: 20px; list-style-type: decimal;">
+                                    <li>1. <b>Star Mode:</b> Main and Star contactors energize. Phase voltage is reduced
+                                        ($$V_{phase} = \frac{V_{line}}{\sqrt{3}}$$), which significantly lowers the
+                                        inrush current.</li>
+                                    <li>2. <b>Transition:</b> The timer opens the Star contactor after a few seconds.
+                                    </li>
+                                    <li>3. <b>Delta Mode:</b> The Delta contactor energizes, and the motor runs at full
+                                        line voltage for rated power.</li>
+                                </ol>
+
+
+
+                                <p><strong>4. Torque and Requirements:</strong></p>
+                                <p>Since torque is proportional to the square of the voltage ($$T \propto V^2$$), the
+                                    starting torque is also reduced to $$1/3$$ of its DOL value. This makes it suitable
+                                    for medium loads like pumps, fans, and compressors.
+                                    <br><b>Requirement:</b> The motor must have <b>6 terminals</b> available (U1, V1, W1
+                                    and U2, V2, W2).
+                                </p>
+
+                                <p><strong>5. Interlocking (Critical for Safety):</strong></p>
+                                <p>To prevent a phase-to-phase short circuit, <b>Electrical and Mechanical
+                                        Interlocking</b> is used between the Star and Delta contactors to ensure they
+                                    can never close at the same time.</p>
+
+                                <p class="highlight-q"><b>Interview One-Line Answer:</b> "A Star–Delta starter reduces
+                                    the starting current to one-third of the DOL value by starting the motor in a Star
+                                    configuration and then switching to Delta once the motor is up to speed."</p>
+                            </div>
+                        </li>
+                        <li>
+                            <button class="faq-toggle">What is VDF (Variable Frequency Drive?)?</button>
+                            <p class="faq-answer" style="display: none;">A VFD (Variable Frequency Drive) is an
+                                electronic device used to control the speed, torque, and direction of an AC motor by
+                                varying the frequency and voltage supplied to the motor.
+                                <b>🧠 How a VFD Works (3 Main Stages)</b>
+                                1️.Rectifier
+                                Converts AC supply → DC
+                                Uses diodes or thyristors
+                                2️⃣ DC Bus (DC Link)
+                                Stores DC energy using capacitors
+                                Smoothens DC voltage
+                                3️⃣ Inverter
+                                Converts DC → Variable AC
+                                Uses IGBTs
+                                Controls:
+                                Frequency (speed)
+                                Voltage (torque)
+
+                            </p>
+                        </li>
+                    </ul>
+
+                    <h3 id="power-expertise">What a VFD Controls</h3>
+                    <ul>
+                        <li><strong></strong>Motor speed</li>
+                        <li><strong></strong>Starting current (soft start)</li>
+                        <li><strong></strong>Torque</li>
+                        <li><strong></strong>Direction (Forward / Reverse)</li>
+                        <li><strong></strong>Acceleration & deceleration</li>
+                    </ul>
+
+                    <h3 id="power-projects">Projects</h3>
+                    <p>Designed solar panel layouts and simulated power distribution systems during training at D Hub
+                        Engineers.</p>
+
+                    <h3 id="power-contact">Contact</h3>
+                    <p>Contact me for consultancy or collaboration on power system projects!</p>
+
+                    <h3>What is a Power System?</h3>
+                    <p>Power systems are the backbone of electrical energy delivery, encompassing generation,
+                        transmission, and distribution. A critical component is the transformer, which adjusts voltage
+                        levels to meet load demands. Transformer kVA ratings, determined by factors like load type and
+                        capacity, ensure efficient power delivery. For example, selecting the right transformer size
+                        involves calculating the total kVA needed for residential, commercial, or industrial
+                        applications, ensuring safety and reliability in power distribution networks.</p>
+                </div>
+
+                <!-- Automation Section -->
+                <div class="automation" style="flex: 1; min-width: 300px;">
+                    <h2>Automation</h2>
+                    <h3>Table of Contents</h3>
+                    <ul class="toc">
+                        <li>
+                            <button class="faq-toggle">What is MPU?</button>
+                            <p class="faq-answer" style="display: none;">Microprocessor (MPU): The Powerhouse 🚀
+                                Think of the MPU as the Central Processing Unit (CPU) of a computer. It's designed for
+                                high performance and complex computing tasks.
+                                Core Function: It focuses solely on processing data.
+                                External Components: It requires external components like RAM, ROM/Flash memory, and I/O
+                                peripherals to function. These are all separate chips on the circuit board.
+                                Key Applications: Laptops, servers, high-end mobile phones, and complex industrial
+                                control systems.
+                                Operating System: Typically runs complex Operating Systems (like Windows, Linux, macOS)
+                                for general-purpose applications.
+                            </p>
+                        </li>
+                        <li><a href="#automation-projects">PLC</a></li>
+                        <li><a href="#automation-contact">Contact</a></li>
+                    </ul>
+
+                    <h3 id="automation-expertise">Areas of Expertise</h3>
+                    <ul>
+                        <li><strong>Control Panel Design</strong>: Proficient in AutoCAD Electrical and EPLAN for
+                            schematics.</li>
+                        <li><strong>PLC Programming</strong>: Experienced with Siemens PLCs for industrial automation.
+                        </li>
+                        <li><strong>SCADA Systems</strong>: Skilled in developing SCADA dashboards using Ignition.</li>
+                        <li><strong>System Integration</strong>: Expertise in integrating automation systems with
+                            existing setups.</li>
+                        <li><strong>Process Optimization</strong>: Knowledgeable in improving efficiency through
+                            automation.</li>
+                    </ul>
+
+                    <h3 id="automation-projects">Projects</h3>
+                    <p>Developed SCADA dashboards and control panel designs during training at D Hub Engineers.</p>
+
+                    <h3 id="automation-contact">Contact</h3>
+                    <p>Contact me for consultancy or collaboration on automation projects!</p>
+
+                    <h3>What is Automation?</h3>
+                    <p>Automation involves using technology to perform tasks with minimal human intervention, enhancing
+                        efficiency in industrial processes. Key components include Programmable Logic Controllers (PLCs)
+                        for controlling machinery and Supervisory Control and Data Acquisition (SCADA) systems for
+                        real-time monitoring. By integrating sensors, actuators, and control systems, automation enables
+                        precise process control, reduces errors, and optimizes operations in industries like
+                        manufacturing and energy.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Load external JS -->
+    <script src="faq-toggle.js"></script>
+</body>
+
+</html>
