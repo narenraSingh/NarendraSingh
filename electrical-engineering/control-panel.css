@@ -1,3 +1,482 @@
+/* Base page styles */
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+            color: #333
+        }
+
+        #ee-header {
+            position: relative;
+            padding: 30px 0;
+            background: #3308d1;
+            color: white
+        }
+
+        #hamburger-lines {
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            position: fixed;
+            left: 12px;
+            top: 8px;
+            z-index: 1001;
+            border: none;
+            background: #3308d1;
+            border-radius: 8px
+        }
+
+        .line {
+            background: white;
+            height: 3px;
+            width: 26px;
+            left: 9px;
+            position: absolute;
+            transition: transform .3s
+        }
+
+        .line1 {
+            top: 12px
+        }
+
+        .line2 {
+            top: 21px
+        }
+
+        .line3 {
+            top: 30px
+        }
+
+        .active .line1 {
+            transform: translateY(9px) rotate(45deg)
+        }
+
+        .active .line2 {
+            opacity: 0
+        }
+
+        .active .line3 {
+            transform: translateY(-9px) rotate(-45deg)
+        }
+
+        #ee-nav {
+            position: fixed;
+            inset: 0 auto 0 0;
+            background: #2c3e50;
+            width: min(280px, 90vw);
+            padding-top: 80px;
+            box-shadow: 4px 0 10px #0003;
+            transition: transform .3s;
+            z-index: 1000;
+            overflow: auto
+        }
+
+        #ee-nav.hidden {
+            visibility: hidden;
+            transform: translateX(-105%)
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+            padding: 18px 25px;
+            border-bottom: 1px solid #ffffff20
+        }
+
+        .nav-menu a:hover {
+            background: #236996;
+            padding-left: 35px
+        }
+
+        #ee-content {
+            padding: 20px;
+            text-align: center
+        }
+    
+/* Existing guide styles */
+
+        /* Control panel design guide */
+        #panel-design-section {
+            max-width: 1800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .section-heading {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 700
+        }
+
+        .intro-text {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem
+        }
+
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 450px), 1fr));
+            gap: 35px;
+            align-items: start;
+        }
+
+        .concept-card {
+            min-width: 0;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+            border-top: 6px solid #3308d1;
+            transition: transform .3s ease, box-shadow .3s ease;
+            box-sizing: border-box;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(51, 8, 209, .12)
+        }
+
+        .concept-card h3 {
+            color: #3308d1;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .concept-card h3 i {
+            font-size: 1.2rem
+        }
+
+        .faq-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .faq-group p {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #444
+        }
+
+        .faq-group li {
+            list-style: none;
+            margin-bottom: 10px
+        }
+
+        .concept-card .faq-toggle {
+            width: 100%;
+            text-align: left;
+            padding: 14px 18px;
+            background: #f9f9ff;
+            border: 1px solid #eef0f7;
+            border-left: 4px solid #3308d1;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: all .2s ease;
+            box-sizing: border-box;
+        }
+
+        .concept-card .faq-toggle:hover {
+            background: #3308d1;
+            color: #fff
+        }
+
+        .faq-answer {
+            font-size: .95rem;
+            line-height: 1.6;
+            padding: 20px;
+            color: #555;
+            background: white;
+            border: 1px solid #f0f0f0;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+            margin-top: -12px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            overflow-x: auto;
+            overflow-wrap: anywhere;
+        }
+
+        .full-width-card {
+            grid-column: 1/-1 !important;
+            width: 100% !important;
+            margin-top: 15px
+        }
+
+        #panel-design-section>.full-width-card {
+            margin-bottom: 35px
+        }
+
+        @media(max-width:1024px) {
+            .knowledge-grid {
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr))
+            }
+        }
+
+        @media(max-width:768px) {
+            .section-heading {
+                font-size: 2rem
+            }
+
+            .knowledge-grid {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .concept-card {
+                padding: 20px
+            }
+
+            .full-width-card {
+                margin-top: 0
+            }
+
+            #panel-design-section {
+                padding: 0 4px;
+                margin: 25px auto
+            }
+        }
+
+        /* VFD example */
+        .drive-jump {
+            display: block;
+            text-align: left;
+            color: #3308d1;
+            font-weight: 600;
+            padding: 10px 0
+        }
+
+        #drive-example:hover {
+            transform: none
+        }
+
+        #vfd {
+            max-width: 1100px;
+            margin: auto;
+            text-align: left;
+            line-height: 1.55;
+            color: #182745;
+            scroll-margin-top: 72px
+        }
+
+        #vfd * {
+            box-sizing: border-box
+        }
+
+        #vfd summary {
+            cursor: pointer;
+            font-weight: bold;
+            padding: 15px 0;
+            color: #3308d1
+        }
+
+        #vfd>summary {
+            padding: 20px 24px;
+            font-size: 1.25rem
+        }
+
+        #vfd .lesson {
+            padding: 0 clamp(14px, 3vw, 32px) 22px
+        }
+
+        #vfd .lesson p {
+            margin: 0 0 14px
+        }
+
+        #vfd .ramp-grid {
+            display: grid;
+            grid-template-columns: 32% 1fr;
+            gap: 24px;
+            align-items: center;
+            margin: 20px 0
+        }
+
+        #vfd .controls {
+            background: #f2f1ff;
+            padding: 18px;
+            border-radius: 12px
+        }
+
+        #vfd .controls label {
+            display: block;
+            font-weight: bold
+        }
+
+        #vfd .controls output {
+            float: right;
+            color: #3308d1
+        }
+
+        #vfd .controls input {
+            width: 100%;
+            accent-color: #3308d1;
+            margin: 10px 0 16px
+        }
+
+        #vfd .controls button {
+            cursor: pointer;
+            background: white;
+            color: #3308d1;
+            border: 1px solid #c2baf5;
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-weight: bold;
+            margin: 3px 0
+        }
+
+        #vfd .controls button[aria-pressed=true] {
+            background: #3308d1;
+            color: white
+        }
+
+        #vfd figure {
+            margin: 0;
+            min-width: 0
+        }
+
+        #vfd svg {
+            display: block;
+            width: 100%;
+            font: 15px Arial;
+            fill: #435473
+        }
+
+        #vfd figcaption {
+            font-size: .9rem;
+            color: #435473
+        }
+
+        #vfd .results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px
+        }
+
+        #vfd .results div {
+            padding: 12px;
+            border-left: 3px solid #087766;
+            background: #eff9f7
+        }
+
+        #vfd .results strong {
+            display: block;
+            font-size: 1.3rem
+        }
+
+        #vfd .note {
+            padding: 12px;
+            background: #fff5de;
+            margin: 12px 0
+        }
+
+        #vfd details {
+            border-top: 1px solid #dce0eb
+        }
+
+        #vfd table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 14px
+        }
+
+        #vfd td,
+        #vfd th {
+            padding: 7px;
+            border-bottom: 1px solid #dee2ef
+        }
+
+        #vfd th {
+            background: #f2f1ff
+        }
+
+        #vfd .note {
+            background: #e7f8ef;
+            color: #166534
+        }
+
+        #vfd .note.over {
+            background: #fff0eb;
+            color: #982e16
+        }
+
+        #vfd .results div {
+            min-width: 0
+        }
+
+        #vfd .controls label {
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+            flex-wrap: wrap
+        }
+
+        #vfd .controls {
+            min-width: 0
+        }
+
+        #vfd .ramp-grid {
+            grid-template-columns: minmax(260px, 32%) minmax(0, 1fr)
+        }
+
+        #vfd>summary {
+            padding: 0 0 18px;
+            font-size: 1.4rem
+        }
+
+        #vfd .lesson {
+            padding: 0
+        }
+
+        @media(max-width:900px) {
+            #vfd .ramp-grid {
+                grid-template-columns: 1fr;
+                gap: 12px
+            }
+
+            #vfd .results {
+                grid-template-columns: 1fr
+            }
+
+            #vfd .results strong {
+                float: right;
+                font-size: 1rem
+            }
+
+            #vfd>summary {
+                font-size: 1.15rem
+            }
+
+            #vfd .controls {
+                padding: 12px
+            }
+
+            #vfd table {
+                font-size: .88rem
+            }
+        }
+    
+/* User supplied control panel stylesheet */
 /* ==========================================
    CONTROL PANEL DESIGN PAGE STYLES
    ========================================== */
@@ -650,3 +1129,54 @@
         font-size: 0.9rem;
     }
 }
+/* Professional reading layout */
+
+/* Professional reading layout — presentation only */
+:root{--guide-ink:#17233c;--guide-accent:#4c2bd8;--guide-line:#e0e5ef;--guide-muted:#56647a}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:#f3f5fa;color:var(--guide-ink);font-family:'Segoe UI',system-ui,sans-serif}
+#ee-header{background:linear-gradient(110deg,#171b36,#34227d);padding:32px 0;box-shadow:0 3px 16px #18213b18}
+#hamburger-lines{background:#4c2bd8} #ee-nav{background:#18213b}
+#ee-content{padding:0;text-align:left}
+#panel-design-section{max-width:1480px;margin:0 auto;padding:32px clamp(14px,3vw,44px) 70px}
+#panel-design-section .section-heading{font-size:clamp(28px,4vw,46px);letter-spacing:-1.4px;color:var(--guide-ink);margin:10px 0 12px;text-align:left}
+#panel-design-section .intro-text{text-align:left;color:var(--guide-muted);line-height:1.65;margin:0 0 28px}
+.guide-index{display:flex;flex-wrap:wrap;gap:8px;padding:18px;margin:0 0 28px;background:#fff;border:1px solid var(--guide-line);border-radius:14px}
+.guide-index a{font-size:13px;font-weight:600;text-decoration:none;color:#42319c;background:#f2efff;padding:9px 12px;border-radius:7px;line-height:1.4}
+.guide-index a:hover{background:#4c2bd8;color:white}
+#panel-design-section .knowledge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+#panel-design-section .concept-card{background:#fff;border:1px solid var(--guide-line);border-top:4px solid var(--guide-accent);border-radius:14px;padding:clamp(16px,2.4vw,28px);box-shadow:0 4px 18px #17233c08;min-width:0;scroll-margin-top:20px;text-align:left}
+#panel-design-section .concept-card:hover{transform:none;box-shadow:0 5px 20px #17233c0d}
+#panel-design-section .concept-card>h3{font-size:clamp(18px,2vw,23px);line-height:1.35;color:#25214d;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--guide-line)}
+#panel-design-section .concept-card>ul,#panel-design-section .faq-group{padding-left:0;margin-left:0;box-sizing:border-box}
+#panel-design-section .concept-card>li{list-style:none}
+#panel-design-section .faq-toggle{position:relative;display:block;width:100%;text-align:left;font-family:inherit;font-size:15px;line-height:1.55;font-weight:600;color:#25324b;background:#f7f8fc;border:1px solid #e1e5ef;border-left:3px solid #a99af1;border-radius:8px;padding:13px 38px 13px 15px;margin:0 0 8px;overflow-wrap:anywhere;white-space:normal}
+#panel-design-section .faq-toggle::after{content:'+';position:absolute;right:13px;top:12px;font-size:20px;color:#4c2bd8;line-height:1.3}
+#panel-design-section .faq-toggle:hover,#panel-design-section .faq-toggle.active-toggle{background:#eeeaff;color:#38209b;border-color:#c8bdf7}
+#panel-design-section .faq-toggle.active-toggle::after{content:'−'}
+#panel-design-section .faq-answer{font-size:15px;line-height:1.75;color:#34425a;background:#fff;border:1px solid #e1e5ef;border-left:3px solid #c8bdf7;border-radius:0 0 9px 9px;padding:clamp(14px,2vw,24px);margin:-8px 0 15px;text-align:left;overflow-x:auto}
+#panel-design-section .faq-answer p{font-weight:400;color:inherit;margin:0 0 12px;line-height:1.75}
+#panel-design-section .faq-answer strong{color:#202c46}
+#panel-design-section .faq-answer li{list-style:disc;margin-bottom:7px}
+#panel-design-section .faq-answer ol>li{list-style:decimal}
+#panel-design-section .faq-answer table{border-collapse:collapse;max-width:100%;font-size:14px;margin:16px 0}
+#panel-design-section .faq-answer th{background:#ece9fb;color:#28204e}
+#panel-design-section .faq-answer td,#panel-design-section .faq-answer th{padding:10px;border:1px solid #dfe4ee;vertical-align:top}
+#panel-design-section .faq-answer img{max-width:100%;height:auto}
+#panel-design-section .full-width-card{margin-top:0}
+#panel-design-section .guide-interview{border-top-color:#087c60}
+#panel-design-section .guide-interview>h3{color:#075e4b}
+#panel-design-section .guide-interview .faq-toggle{border-left-color:#63ad98}
+#panel-design-section .guide-interview .faq-toggle:hover{background:#eaf7f2;color:#075e4b}
+#panel-design-section :is(button,a,summary):focus-visible{outline:3px solid #8b76ed;outline-offset:3px}
+@media(max-width:900px){#panel-design-section .knowledge-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#panel-design-section *{transition:none!important}}
+
+#panel-design-section .faq-toggle{counter-increment:guide-question;padding-left:46px} #panel-design-section .concept-card{counter-reset:guide-question} #panel-design-section .faq-toggle::before{content:counter(guide-question,decimal-leading-zero);position:absolute;left:12px;top:14px;font-size:11px;color:#6655b5;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Final responsive refinements */
+#panel-design-section .faq-answer pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#panel-design-section .faq-answer :is(ul,ol){padding-inline-start:1.5em}
+#panel-design-section .faq-answer table{font-variant-numeric:tabular-nums}
+#panel-design-section .guide-index a:focus-visible{outline:3px solid #8b76ed;outline-offset:2px}
+@media(max-width:768px){#panel-design-section{padding:20px 12px 40px}#panel-design-section .concept-card{padding:15px}#panel-design-section .faq-toggle{font-size:14px;padding-right:32px}#panel-design-section .faq-answer{font-size:14px;padding:14px}#panel-design-section .guide-index{padding:12px;gap:6px}#vfd .ramp-grid{grid-template-columns:minmax(0,1fr)}}
