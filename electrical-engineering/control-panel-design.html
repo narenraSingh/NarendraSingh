@@ -5,120 +5,482 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://kit.fontawesome.com/a429e5bfb6.js" crossorigin="anonymous"></script>
-    <style>body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4;color:#333}
-#ee-header{position:relative;padding:30px 0;background:#3308d1;color:white}
-#hamburger-lines{cursor:pointer;width:44px;height:44px;position:fixed;left:12px;top:8px;z-index:1001;border:none;background:#3308d1;border-radius:8px}
-.line{background:white;height:3px;width:26px;left:9px;position:absolute;transition:transform .3s}
-.line1{top:12px}.line2{top:21px}.line3{top:30px}
-.active .line1{transform:translateY(9px) rotate(45deg)}.active .line2{opacity:0}.active .line3{transform:translateY(-9px) rotate(-45deg)}
-#ee-nav{position:fixed;inset:0 auto 0 0;background:#2c3e50;width:min(280px,90vw);padding-top:80px;box-shadow:4px 0 10px #0003;transition:transform .3s;z-index:1000;overflow:auto}
-#ee-nav.hidden{visibility:hidden;transform:translateX(-105%)}
-.nav-menu{list-style:none;padding:0;margin:0}
-.nav-menu a{color:white;text-decoration:none;font-size:1.1rem;display:block;padding:18px 25px;border-bottom:1px solid #ffffff20}
-.nav-menu a:hover{background:#236996;padding-left:35px}
-#ee-content{padding:20px;text-align:center}
-</style>
-    <style>/* Control panel design guide */
-#panel-design-section {
-    max-width: 1800px;
-    margin: 60px auto;
-    padding: 0 20px;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    box-sizing: border-box;
-}
-.section-heading {font-size:2.5rem;color:#1a1a2e;text-align:center;margin-bottom:10px;font-weight:700}
-.intro-text {text-align:center;color:#666;margin-bottom:50px;font-size:1.1rem}
-.knowledge-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(min(100%,450px),1fr));
-    gap:35px;
-    align-items:start;
-}
-.concept-card {
-    min-width:0;
-    background:#fff;
-    padding:30px;
-    border-radius:12px;
-    box-shadow:0 10px 25px rgba(0,0,0,.05);
-    border-top:6px solid #3308d1;
-    transition:transform .3s ease,box-shadow .3s ease;
-    box-sizing:border-box;
-}
-.concept-card:hover {transform:translateY(-8px);box-shadow:0 15px 35px rgba(51,8,209,.12)}
-.concept-card h3 {color:#3308d1;font-size:1.4rem;margin-bottom:20px;display:flex;align-items:center;gap:12px}
-.concept-card h3 i {font-size:1.2rem}
-.faq-group {width:100%;display:flex;flex-direction:column;gap:12px}
-.faq-group p {font-weight:700;margin-bottom:15px;color:#444}
-.faq-group li {list-style:none;margin-bottom:10px}
-.concept-card .faq-toggle {
-    width:100%;text-align:left;padding:14px 18px;background:#f9f9ff;
-    border:1px solid #eef0f7;border-left:4px solid #3308d1;border-radius:6px;
-    font-size:1rem;font-weight:600;color:#333;cursor:pointer;transition:all .2s ease;box-sizing:border-box;
-}
-.concept-card .faq-toggle:hover {background:#3308d1;color:#fff}
-.faq-answer {
-    font-size:.95rem;line-height:1.6;padding:20px;color:#555;background:white;
-    border:1px solid #f0f0f0;border-top:none;border-radius:0 0 6px 6px;
-    margin-top:-12px;margin-bottom:15px;box-sizing:border-box;overflow-x:auto;overflow-wrap:anywhere;
-}
-.full-width-card {grid-column:1/-1!important;width:100%!important;margin-top:15px}
-#panel-design-section > .full-width-card {margin-bottom:35px}
-@media(max-width:1024px){
-    .knowledge-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
-}
-@media(max-width:768px){
-    .section-heading {font-size:2rem}
-    .knowledge-grid {grid-template-columns:minmax(0,1fr)}
-    .concept-card {padding:20px}
-    .full-width-card {margin-top:0}
-    #panel-design-section {padding:0 4px;margin:25px auto}
-}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+            color: #333
+        }
 
-/* VFD example */
-.drive-jump {display:block;text-align:left;color:#3308d1;font-weight:600;padding:10px 0}
-#drive-example:hover {transform:none}
-#vfd {max-width:1100px;margin:auto;text-align:left;line-height:1.55;color:#182745;scroll-margin-top:72px}
-#vfd *{box-sizing:border-box}
-#vfd summary{cursor:pointer;font-weight:bold;padding:15px 0;color:#3308d1}
-#vfd>summary{padding:20px 24px;font-size:1.25rem}
-#vfd .lesson{padding:0 clamp(14px,3vw,32px) 22px}
-#vfd .lesson p{margin:0 0 14px}
-#vfd .ramp-grid{display:grid;grid-template-columns:32% 1fr;gap:24px;align-items:center;margin:20px 0}
-#vfd .controls{background:#f2f1ff;padding:18px;border-radius:12px}
-#vfd .controls label{display:block;font-weight:bold}
-#vfd .controls output{float:right;color:#3308d1}
-#vfd .controls input{width:100%;accent-color:#3308d1;margin:10px 0 16px}
-#vfd .controls button{cursor:pointer;background:white;color:#3308d1;border:1px solid #c2baf5;border-radius:7px;padding:8px 12px;font-weight:bold;margin:3px 0}
-#vfd .controls button[aria-pressed=true]{background:#3308d1;color:white}
-#vfd figure{margin:0;min-width:0}
-#vfd svg{display:block;width:100%;font:15px Arial;fill:#435473}
-#vfd figcaption{font-size:.9rem;color:#435473}
-#vfd .results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#vfd .results div{padding:12px;border-left:3px solid #087766;background:#eff9f7}
-#vfd .results strong{display:block;font-size:1.3rem}
-#vfd .note{padding:12px;background:#fff5de;margin:12px 0}
-#vfd details{border-top:1px solid #dce0eb}
-#vfd table{border-collapse:collapse;width:100%;margin-bottom:14px}
-#vfd td,#vfd th{padding:7px;border-bottom:1px solid #dee2ef}
-#vfd th{background:#f2f1ff}
+        #ee-header {
+            position: relative;
+            padding: 30px 0;
+            background: #3308d1;
+            color: white
+        }
 
-#vfd .note {background:#e7f8ef;color:#166534}
-#vfd .note.over {background:#fff0eb;color:#982e16}
-#vfd .results div {min-width:0}
-#vfd .controls label {display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
-#vfd .controls {min-width:0}
-#vfd .ramp-grid {grid-template-columns:minmax(260px,32%) minmax(0,1fr)}
-#vfd > summary {padding:0 0 18px;font-size:1.4rem}
-#vfd .lesson {padding:0}
-@media(max-width:900px) {
-    #vfd .ramp-grid {grid-template-columns:1fr;gap:12px}
-    #vfd .results {grid-template-columns:1fr}
-    #vfd .results strong {float:right;font-size:1rem}
-    #vfd > summary {font-size:1.15rem}
-    #vfd .controls {padding:12px}
-    #vfd table {font-size:.88rem}
-}
-</style>
+        #hamburger-lines {
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            position: fixed;
+            left: 12px;
+            top: 8px;
+            z-index: 1001;
+            border: none;
+            background: #3308d1;
+            border-radius: 8px
+        }
+
+        .line {
+            background: white;
+            height: 3px;
+            width: 26px;
+            left: 9px;
+            position: absolute;
+            transition: transform .3s
+        }
+
+        .line1 {
+            top: 12px
+        }
+
+        .line2 {
+            top: 21px
+        }
+
+        .line3 {
+            top: 30px
+        }
+
+        .active .line1 {
+            transform: translateY(9px) rotate(45deg)
+        }
+
+        .active .line2 {
+            opacity: 0
+        }
+
+        .active .line3 {
+            transform: translateY(-9px) rotate(-45deg)
+        }
+
+        #ee-nav {
+            position: fixed;
+            inset: 0 auto 0 0;
+            background: #2c3e50;
+            width: min(280px, 90vw);
+            padding-top: 80px;
+            box-shadow: 4px 0 10px #0003;
+            transition: transform .3s;
+            z-index: 1000;
+            overflow: auto
+        }
+
+        #ee-nav.hidden {
+            visibility: hidden;
+            transform: translateX(-105%)
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+            padding: 18px 25px;
+            border-bottom: 1px solid #ffffff20
+        }
+
+        .nav-menu a:hover {
+            background: #236996;
+            padding-left: 35px
+        }
+
+        #ee-content {
+            padding: 20px;
+            text-align: center
+        }
+    </style>
+    <style>
+        /* Control panel design guide */
+        #panel-design-section {
+            max-width: 1800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .section-heading {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 700
+        }
+
+        .intro-text {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem
+        }
+
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 450px), 1fr));
+            gap: 35px;
+            align-items: start;
+        }
+
+        .concept-card {
+            min-width: 0;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+            border-top: 6px solid #3308d1;
+            transition: transform .3s ease, box-shadow .3s ease;
+            box-sizing: border-box;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(51, 8, 209, .12)
+        }
+
+        .concept-card h3 {
+            color: #3308d1;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .concept-card h3 i {
+            font-size: 1.2rem
+        }
+
+        .faq-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .faq-group p {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #444
+        }
+
+        .faq-group li {
+            list-style: none;
+            margin-bottom: 10px
+        }
+
+        .concept-card .faq-toggle {
+            width: 100%;
+            text-align: left;
+            padding: 14px 18px;
+            background: #f9f9ff;
+            border: 1px solid #eef0f7;
+            border-left: 4px solid #3308d1;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: all .2s ease;
+            box-sizing: border-box;
+        }
+
+        .concept-card .faq-toggle:hover {
+            background: #3308d1;
+            color: #fff
+        }
+
+        .faq-answer {
+            font-size: .95rem;
+            line-height: 1.6;
+            padding: 20px;
+            color: #555;
+            background: white;
+            border: 1px solid #f0f0f0;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+            margin-top: -12px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            overflow-x: auto;
+            overflow-wrap: anywhere;
+        }
+
+        .full-width-card {
+            grid-column: 1/-1 !important;
+            width: 100% !important;
+            margin-top: 15px
+        }
+
+        #panel-design-section>.full-width-card {
+            margin-bottom: 35px
+        }
+
+        @media(max-width:1024px) {
+            .knowledge-grid {
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr))
+            }
+        }
+
+        @media(max-width:768px) {
+            .section-heading {
+                font-size: 2rem
+            }
+
+            .knowledge-grid {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .concept-card {
+                padding: 20px
+            }
+
+            .full-width-card {
+                margin-top: 0
+            }
+
+            #panel-design-section {
+                padding: 0 4px;
+                margin: 25px auto
+            }
+        }
+
+        /* VFD example */
+        .drive-jump {
+            display: block;
+            text-align: left;
+            color: #3308d1;
+            font-weight: 600;
+            padding: 10px 0
+        }
+
+        #drive-example:hover {
+            transform: none
+        }
+
+        #vfd {
+            max-width: 1100px;
+            margin: auto;
+            text-align: left;
+            line-height: 1.55;
+            color: #182745;
+            scroll-margin-top: 72px
+        }
+
+        #vfd * {
+            box-sizing: border-box
+        }
+
+        #vfd summary {
+            cursor: pointer;
+            font-weight: bold;
+            padding: 15px 0;
+            color: #3308d1
+        }
+
+        #vfd>summary {
+            padding: 20px 24px;
+            font-size: 1.25rem
+        }
+
+        #vfd .lesson {
+            padding: 0 clamp(14px, 3vw, 32px) 22px
+        }
+
+        #vfd .lesson p {
+            margin: 0 0 14px
+        }
+
+        #vfd .ramp-grid {
+            display: grid;
+            grid-template-columns: 32% 1fr;
+            gap: 24px;
+            align-items: center;
+            margin: 20px 0
+        }
+
+        #vfd .controls {
+            background: #f2f1ff;
+            padding: 18px;
+            border-radius: 12px
+        }
+
+        #vfd .controls label {
+            display: block;
+            font-weight: bold
+        }
+
+        #vfd .controls output {
+            float: right;
+            color: #3308d1
+        }
+
+        #vfd .controls input {
+            width: 100%;
+            accent-color: #3308d1;
+            margin: 10px 0 16px
+        }
+
+        #vfd .controls button {
+            cursor: pointer;
+            background: white;
+            color: #3308d1;
+            border: 1px solid #c2baf5;
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-weight: bold;
+            margin: 3px 0
+        }
+
+        #vfd .controls button[aria-pressed=true] {
+            background: #3308d1;
+            color: white
+        }
+
+        #vfd figure {
+            margin: 0;
+            min-width: 0
+        }
+
+        #vfd svg {
+            display: block;
+            width: 100%;
+            font: 15px Arial;
+            fill: #435473
+        }
+
+        #vfd figcaption {
+            font-size: .9rem;
+            color: #435473
+        }
+
+        #vfd .results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px
+        }
+
+        #vfd .results div {
+            padding: 12px;
+            border-left: 3px solid #087766;
+            background: #eff9f7
+        }
+
+        #vfd .results strong {
+            display: block;
+            font-size: 1.3rem
+        }
+
+        #vfd .note {
+            padding: 12px;
+            background: #fff5de;
+            margin: 12px 0
+        }
+
+        #vfd details {
+            border-top: 1px solid #dce0eb
+        }
+
+        #vfd table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 14px
+        }
+
+        #vfd td,
+        #vfd th {
+            padding: 7px;
+            border-bottom: 1px solid #dee2ef
+        }
+
+        #vfd th {
+            background: #f2f1ff
+        }
+
+        #vfd .note {
+            background: #e7f8ef;
+            color: #166534
+        }
+
+        #vfd .note.over {
+            background: #fff0eb;
+            color: #982e16
+        }
+
+        #vfd .results div {
+            min-width: 0
+        }
+
+        #vfd .controls label {
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+            flex-wrap: wrap
+        }
+
+        #vfd .controls {
+            min-width: 0
+        }
+
+        #vfd .ramp-grid {
+            grid-template-columns: minmax(260px, 32%) minmax(0, 1fr)
+        }
+
+        #vfd>summary {
+            padding: 0 0 18px;
+            font-size: 1.4rem
+        }
+
+        #vfd .lesson {
+            padding: 0
+        }
+
+        @media(max-width:900px) {
+            #vfd .ramp-grid {
+                grid-template-columns: 1fr;
+                gap: 12px
+            }
+
+            #vfd .results {
+                grid-template-columns: 1fr
+            }
+
+            #vfd .results strong {
+                float: right;
+                font-size: 1rem
+            }
+
+            #vfd>summary {
+                font-size: 1.15rem
+            }
+
+            #vfd .controls {
+                padding: 12px
+            }
+
+            #vfd table {
+                font-size: .88rem
+            }
+        }
+    </style>
 
     <script>
         window.MathJax = {
@@ -155,7 +517,8 @@
     <main id="ee-content">
         <section id="panel-design-section">
             <h1 class="section-heading">Control Panel Design Guide</h1>
-            <p class="intro-text"><a href="#vfd">Jump to VFD acceleration graph ↓</a><br>Comprehensive Content for Industrial Automation and Engineering Interviews.</p>
+            <p class="intro-text"><a href="#vfd">Jump to VFD acceleration graph ↓</a><br>Comprehensive Content for
+                Industrial Automation and Engineering Interviews.</p>
 
             <div class="knowledge-grid">
 
@@ -1078,7 +1441,8 @@
                             tag mapping, testing alarms, monitoring process values, and confirming that field devices
                             were correctly displayed on the SCADA screens during FAT and commissioning.</p>
                     </div>
-                    <button class="faq-toggle" style="text-align: left; width: 100%;">What is Managed Switch and an Unmanaged Switch, and when do you use each?</button>
+                    <button class="faq-toggle" style="text-align: left; width: 100%;">What is Managed Switch and an
+                        Unmanaged Switch, and when do you use each?</button>
                     <div class="faq-answer" style="display: none; text-align: left; padding: 25px;">
 
                         <p><strong>What is Managed Switch and an Unmanaged
@@ -2198,6 +2562,1057 @@
                                 a
                                 VFD where fixed AC supply is connected, feeding the rectifier section of the drive.”</p>
                         </div>
+                        <button type="button" class="faq-toggle">
+                            Q. What is HD and ND in VFD?
+                        </button>
+
+                        <div class="faq-answer" style="display: none; text-align: left;">
+
+                            <p><strong>1. Definition of HD and ND</strong></p>
+
+                            <ul style="list-style-type: disc; padding-left: 20px;">
+                                <li><b>HD:</b> Heavy Duty</li>
+                                <li><b>ND:</b> Normal Duty</li>
+                            </ul>
+
+                            <p>
+                                A single VFD can have two different operating ratings
+                                depending on the application's overload requirements,
+                                starting torque and load characteristics.
+                            </p>
+
+                            <p style="background: #f4f1ff; padding: 12px;
+              border-left: 4px solid #3308d1; border-radius: 5px;">
+                                <b>Simple Language:</b> Ek hi VFD ki do different
+                                ratings ho sakti hain. Heavy Duty mein overload
+                                capacity zyada hoti hai aur Normal Duty mein
+                                continuous current rating zyada ho sakti hai.
+                            </p>
+
+                            <p><strong>2. Difference Between HD and ND</strong></p>
+
+                            <div style="overflow-x: auto;">
+
+                                <table border="1" style="width: 100%; border-collapse: collapse;
+                   font-size: 0.9rem;">
+
+                                    <thead>
+                                        <tr style="background: #3308d1; color: white;">
+                                            <th style="padding: 10px;">Parameter</th>
+                                            <th style="padding: 10px;">Heavy Duty (HD)</th>
+                                            <th style="padding: 10px;">Normal Duty (ND)</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr>
+                                            <td>Overload Capacity</td>
+                                            <td>150% for 60 seconds</td>
+                                            <td>110% for 60 seconds</td>
+                                        </tr>
+
+                                        <tr style="background: #f5f5f5;">
+                                            <td>Starting Torque</td>
+                                            <td>Generally High</td>
+                                            <td>Generally Lower</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Load Type</td>
+                                            <td>Typically Constant Torque</td>
+                                            <td>Typically Variable Torque</td>
+                                        </tr>
+
+                                        <tr style="background: #f5f5f5;">
+                                            <td>Continuous Current Rating</td>
+                                            <td>Lower</td>
+                                            <td>Higher</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Application</td>
+                                            <td>Crusher, Loaded Conveyor, Mixer</td>
+                                            <td>Centrifugal Pump, Fan, Blower</td>
+                                        </tr>
+
+                                        <tr style="background: #f5f5f5;">
+                                            <td>Overload Requirement</td>
+                                            <td>Higher</td>
+                                            <td>Lower</td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+
+                            </div>
+
+                            <p style="background: #fff8e1; padding: 12px;
+              border-left: 4px solid #f39c12; border-radius: 5px;">
+
+                                <b>Important Note:</b> These overload ratings are
+                                example values for the Inovance MD520 series.
+                                Actual overload capacity, duration and recovery
+                                requirements depend on the manufacturer and model.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- QUESTION 2 -->
+
+                        <button type="button" class="faq-toggle">
+                            Q. Why does the same VFD have two different kW ratings?
+                        </button>
+
+                        <div class="faq-answer" style="display: none; text-align: left;">
+
+                            <p>
+                                A single VFD can have two different power ratings
+                                because its continuous output current and temporary
+                                overload capacity depend on its operating duty.
+                            </p>
+
+                            <p><strong>Practical Example: Inovance MD520</strong></p>
+
+                            <div style="background: #f4f1ff; padding: 15px;
+                border-left: 4px solid #3308d1;
+                border-radius: 5px;">
+
+                                <b>Manufacturer:</b> Inovance<br>
+                                <b>Series:</b> MD520<br>
+                                <b>Model:</b> MD520-4T15B(S)-INT<br>
+                                <b>Voltage Class:</b> 400 V AC, Three Phase
+
+                            </div>
+
+                            <br>
+
+                            <div style="overflow-x: auto;">
+
+                                <table border="1" style="width: 100%; border-collapse: collapse;
+                   font-size: 0.9rem;">
+
+                                    <thead>
+                                        <tr style="background: #3308d1; color: white;">
+                                            <th style="padding: 10px;">Parameter</th>
+                                            <th style="padding: 10px;">HD</th>
+                                            <th style="padding: 10px;">ND</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr>
+                                            <td>Motor Power Rating</td>
+                                            <td><b>15 kW</b></td>
+                                            <td><b>18.5 kW</b></td>
+                                        </tr>
+
+                                        <tr style="background: #f5f5f5;">
+                                            <td>Continuous Output Current</td>
+                                            <td>32 A</td>
+                                            <td>37 A</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Overload Capacity</td>
+                                            <td>150%</td>
+                                            <td>110%</td>
+                                        </tr>
+
+                                        <tr style="background: #f5f5f5;">
+                                            <td>Overload Duration</td>
+                                            <td>60 Seconds</td>
+                                            <td>60 Seconds</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Overload Current</td>
+                                            <td><b>48 A</b></td>
+                                            <td><b>40.7 A</b></td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+
+                            </div>
+
+                            <p><strong>1. Heavy Duty Current Calculation</strong></p>
+
+                            <div style="background: #f4f4f4; padding: 15px;
+                border-radius: 5px; text-align: center;">
+
+                                $$I_{overload} = I_{rated} \times 1.5$$
+
+                                $$I_{overload} = 32 \times 1.5$$
+
+                                $$\boxed{I_{overload} = 48\text{ A}}$$
+
+                            </div>
+
+                            <p>
+                                The VFD can provide 32 A continuously and
+                                48 A temporarily for the specified overload duration,
+                                subject to the manufacturer's operating conditions.
+                            </p>
+
+                            <p><strong>2. Normal Duty Current Calculation</strong></p>
+
+                            <div style="background: #f4f4f4; padding: 15px;
+                border-radius: 5px; text-align: center;">
+
+                                $$I_{overload} = I_{rated} \times 1.1$$
+
+                                $$I_{overload} = 37 \times 1.1$$
+
+                                $$\boxed{I_{overload} = 40.7\text{ A}}$$
+
+                            </div>
+
+                            <p>
+                                The VFD can provide 37 A continuously and
+                                40.7 A temporarily for the specified overload duration.
+                            </p>
+
+
+                            <!-- OVERLOAD CURRENT VISUAL COMPARISON -->
+
+                            <p><strong>3. Graphical Current Comparison</strong></p>
+
+                            <div style="background: #fafaff; padding: 10px;
+                border: 1px solid #ddd; border-radius: 8px;">
+
+                                <svg viewBox="0 0 440 310" style="width: 100%; height: auto;" role="img"
+                                    aria-label="Heavy Duty and Normal Duty current comparison">
+
+                                    <!-- Graph Title -->
+
+                                    <text x="220" y="20" text-anchor="middle" font-size="13" font-weight="bold"
+                                        fill="#333">
+                                        HD vs ND Current Rating
+                                    </text>
+
+                                    <!-- Grid Lines -->
+
+                                    <g stroke="#dddddd" stroke-dasharray="4 4">
+                                        <line x1="55" y1="240" x2="415" y2="240" />
+                                        <line x1="55" y1="200" x2="415" y2="200" />
+                                        <line x1="55" y1="160" x2="415" y2="160" />
+                                        <line x1="55" y1="120" x2="415" y2="120" />
+                                        <line x1="55" y1="80" x2="415" y2="80" />
+                                        <line x1="55" y1="40" x2="415" y2="40" />
+                                    </g>
+
+                                    <!-- Current Axis Labels -->
+
+                                    <g font-size="11" fill="#555" text-anchor="end">
+                                        <text x="45" y="244">0 A</text>
+                                        <text x="45" y="204">10 A</text>
+                                        <text x="45" y="164">20 A</text>
+                                        <text x="45" y="124">30 A</text>
+                                        <text x="45" y="84">40 A</text>
+                                        <text x="45" y="44">50 A</text>
+                                    </g>
+
+                                    <!-- Graph Axes -->
+
+                                    <path d="M55 35 V240 H415" stroke="#555" stroke-width="1.5" fill="none" />
+
+                                    <!-- Heavy Duty Continuous Current: 32 A -->
+
+                                    <rect x="95" y="112" width="48" height="128" fill="#3308d1" rx="4" />
+
+                                    <text x="119" y="104" text-anchor="middle" font-size="12" font-weight="bold"
+                                        fill="#3308d1">
+                                        32 A
+                                    </text>
+
+                                    <!-- Heavy Duty Overload Current: 48 A -->
+
+                                    <rect x="150" y="48" width="48" height="192" fill="#e67e22" rx="4" />
+
+                                    <text x="174" y="40" text-anchor="middle" font-size="12" font-weight="bold"
+                                        fill="#e67e22">
+                                        48 A
+                                    </text>
+
+                                    <!-- Normal Duty Continuous Current: 37 A -->
+
+                                    <rect x="265" y="92" width="48" height="148" fill="#3308d1" rx="4" />
+
+                                    <text x="289" y="84" text-anchor="middle" font-size="12" font-weight="bold"
+                                        fill="#3308d1">
+                                        37 A
+                                    </text>
+
+                                    <!-- Normal Duty Overload Current: 40.7 A -->
+
+                                    <rect x="320" y="77.2" width="48" height="162.8" fill="#e67e22" rx="4" />
+
+                                    <text x="344" y="69" text-anchor="middle" font-size="12" font-weight="bold"
+                                        fill="#e67e22">
+                                        40.7 A
+                                    </text>
+
+                                    <!-- X Axis Labels -->
+
+                                    <text x="146" y="260" text-anchor="middle" font-size="12" font-weight="bold"
+                                        fill="#333">
+                                        Heavy Duty
+                                    </text>
+
+                                    <text x="316" y="260" text-anchor="middle" font-size="12" font-weight="bold"
+                                        fill="#333">
+                                        Normal Duty
+                                    </text>
+
+                                    <!-- Legend -->
+
+                                    <rect x="55" y="285" width="12" height="12" fill="#3308d1" />
+
+                                    <text x="73" y="295" font-size="10" fill="#333">
+                                        Continuous Current
+                                    </text>
+
+                                    <rect x="235" y="285" width="12" height="12" fill="#e67e22" />
+
+                                    <text x="253" y="295" font-size="10" fill="#333">
+                                        Temporary Overload
+                                    </text>
+
+                                </svg>
+
+                            </div>
+
+                            <p><strong>4. Why does this happen?</strong></p>
+
+                            <p>
+                                The same VFD hardware has semiconductor current
+                                limits and thermal limitations.
+                            </p>
+
+                            <ul style="list-style-type: disc; padding-left: 20px;">
+
+                                <li>
+                                    <b>Heavy Duty:</b> Continuous current rating is
+                                    reduced to provide additional capacity for
+                                    temporary high overloads.
+                                </li>
+
+                                <li>
+                                    <b>Normal Duty:</b> Overload requirement is lower,
+                                    allowing a higher continuous output current.
+                                </li>
+
+                            </ul>
+
+                            <p style="background: #e8f5e9; padding: 12px;
+              border-left: 4px solid #27ae60;
+              border-radius: 5px;">
+
+                                <b>Conclusion:</b> The same VFD can be rated for
+                                15 kW Heavy Duty and 18.5 kW Normal Duty.
+                                Always select the drive using motor current,
+                                load characteristics and overload requirements,
+                                not motor kW alone.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- QUESTION 3 -->
+
+                        <button type="button" class="faq-toggle">
+                            Q. When should we select HD and ND VFD ratings?
+                        </button>
+
+                        <div class="faq-answer" style="display: none; text-align: left;">
+
+                            <p><strong>Situation A: Loaded Conveyor</strong></p>
+
+                            <p>
+                                Imagine a conveyor belt already carrying material
+                                before the motor starts.
+                            </p>
+
+                            <p>During starting, the motor must:</p>
+
+                            <ul style="list-style-type: disc; padding-left: 20px;">
+                                <li>Move the loaded conveyor belt.</li>
+                                <li>Overcome static friction.</li>
+                                <li>Accelerate the mechanical load.</li>
+                                <li>Develop sufficient starting torque.</li>
+                                <li>Handle temporary overload conditions.</li>
+                            </ul>
+
+                            <p style="background: #fff3e0; padding: 12px;
+              border-left: 4px solid #e67e22;
+              border-radius: 5px;">
+
+                                <b>Selection: Heavy Duty (HD)</b><br><br>
+
+                                Loaded conveyor ko start karne ke liye generally
+                                high starting torque aur overload capacity
+                                required hoti hai.
+
+                            </p>
+
+                            <p><strong>Situation B: Centrifugal Fan</strong></p>
+
+                            <p>
+                                A centrifugal fan generally requires less
+                                aerodynamic torque at low speed. As motor speed
+                                increases, the required load torque also increases.
+                            </p>
+
+                            <p><b>Fan Affinity Laws:</b></p>
+
+                            <div style="background: #f4f4f4; padding: 15px;
+                border-radius: 5px; text-align: center;">
+
+                                $$Q \propto N$$
+
+                                $$T \propto N^2$$
+
+                                $$P \propto N^3$$
+
+                                Where:<br>
+                                Q = Airflow<br>
+                                N = Motor Speed<br>
+                                T = Load Torque<br>
+                                P = Shaft Power
+
+                            </div>
+
+                            <p><strong>Example at 50% Speed:</strong></p>
+
+                            <p>Required aerodynamic torque:</p>
+
+                            $$T = (0.5)^2 \times 100 = 25\%$$
+
+                            <p>Required shaft power:</p>
+
+                            $$P = (0.5)^3 \times 100 = 12.5\%$$
+
+                            <p>
+                                Under ideal fan affinity-law conditions, at 50%
+                                speed the fan requires approximately 25% of its
+                                full-speed aerodynamic torque and 12.5% of its
+                                full-speed shaft power.
+                            </p>
+
+                            <p style="background: #e8f5e9; padding: 12px;
+              border-left: 4px solid #27ae60;
+              border-radius: 5px;">
+
+                                <b>Selection: Normal Duty (ND)</b><br><br>
+
+                                Typical centrifugal fans and pumps generally
+                                require lower overload capacity. However,
+                                high-inertia fans may need additional
+                                acceleration torque.
+
+                            </p>
+
+
+                            <!-- CONSTANT VS VARIABLE TORQUE GRAPH -->
+
+                            <p><strong>Constant Torque vs Variable Torque</strong></p>
+
+                            <div style="background: #fafaff; padding: 10px;
+                border: 1px solid #ddd; border-radius: 8px;">
+
+                                <svg viewBox="0 0 440 290" style="width: 100%; height: auto;" role="img"
+                                    aria-label="Constant torque and variable torque versus motor speed">
+
+                                    <text x="220" y="18" text-anchor="middle" font-size="13" font-weight="bold"
+                                        fill="#333">
+                                        Load Torque vs Motor Speed
+                                    </text>
+
+                                    <!-- Horizontal Grid -->
+
+                                    <g stroke="#ddd" stroke-dasharray="4 4">
+                                        <line x1="55" y1="220" x2="400" y2="220" />
+                                        <line x1="55" y1="175" x2="400" y2="175" />
+                                        <line x1="55" y1="130" x2="400" y2="130" />
+                                        <line x1="55" y1="85" x2="400" y2="85" />
+                                        <line x1="55" y1="40" x2="400" y2="40" />
+                                    </g>
+
+                                    <!-- Torque Labels -->
+
+                                    <g font-size="11" fill="#555" text-anchor="end">
+                                        <text x="45" y="224">0%</text>
+                                        <text x="45" y="179">25%</text>
+                                        <text x="45" y="134">50%</text>
+                                        <text x="45" y="89">75%</text>
+                                        <text x="45" y="44">100%</text>
+                                    </g>
+
+                                    <!-- Speed Labels -->
+
+                                    <g font-size="11" fill="#555" text-anchor="middle">
+                                        <text x="55" y="238">0%</text>
+                                        <text x="141.25" y="238">25%</text>
+                                        <text x="227.5" y="238">50%</text>
+                                        <text x="313.75" y="238">75%</text>
+                                        <text x="400" y="238">100%</text>
+                                    </g>
+
+                                    <!-- Axes -->
+
+                                    <path d="M55 30 V220 H410" stroke="#555" stroke-width="1.5" fill="none" />
+
+                                    <!-- Constant Torque Curve -->
+
+                                    <path d="M55 40 H400" stroke="#e67e22" stroke-width="3.5" fill="none" />
+
+                                    <!-- Variable Torque Curve: T proportional to N squared -->
+
+                                    <path d="M55 220 Q227.5 220 400 40" stroke="#3308d1" stroke-width="3.5"
+                                        fill="none" />
+
+                                    <!-- 50% Speed Reference -->
+
+                                    <path d="M227.5 220 V175 H55" stroke="#777" stroke-dasharray="5 5" fill="none" />
+
+                                    <circle cx="227.5" cy="175" r="5" fill="#3308d1" />
+
+                                    <text x="238" y="166" font-size="11" fill="#3308d1">
+                                        25% Torque
+                                    </text>
+
+                                    <text x="220" y="255" text-anchor="middle" font-size="11" fill="#555">
+                                        Motor Speed (%)
+                                    </text>
+
+                                    <!-- Legend -->
+
+                                    <line x1="55" y1="275" x2="80" y2="275" stroke="#e67e22" stroke-width="3" />
+
+                                    <text x="85" y="279" font-size="10" fill="#333">
+                                        Constant Torque
+                                    </text>
+
+                                    <line x1="235" y1="275" x2="260" y2="275" stroke="#3308d1" stroke-width="3" />
+
+                                    <text x="265" y="279" font-size="10" fill="#333">
+                                        Variable Torque
+                                    </text>
+
+                                </svg>
+
+                            </div>
+
+                            <p>
+                                <b>Graph Explanation:</b> A constant-torque load
+                                requires approximately the same running torque
+                                across its operating speed range. A typical
+                                centrifugal fan requires torque proportional
+                                to the square of speed.
+                            </p>
+
+                            <p><strong>Application-wise Selection</strong></p>
+
+                            <div style="overflow-x: auto;">
+
+                                <table border="1" style="width: 100%; border-collapse: collapse;
+                   font-size: 0.9rem;">
+
+                                    <tr style="background: #3308d1; color: white;">
+                                        <th style="padding: 10px;">Application</th>
+                                        <th style="padding: 10px;">Generally Consider</th>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Loaded Conveyor</td>
+                                        <td>Heavy Duty</td>
+                                    </tr>
+
+                                    <tr style="background: #f5f5f5;">
+                                        <td>Crusher</td>
+                                        <td>Heavy Duty</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Screenbox / Vibrating Screen</td>
+                                        <td>Heavy Duty</td>
+                                    </tr>
+
+                                    <tr style="background: #f5f5f5;">
+                                        <td>Mixer</td>
+                                        <td>Heavy Duty</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Extruder</td>
+                                        <td>Heavy Duty</td>
+                                    </tr>
+
+                                    <tr style="background: #f5f5f5;">
+                                        <td>Hoist / Crane</td>
+                                        <td>HD with application-specific checks</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Centrifugal Water Pump</td>
+                                        <td>Normal Duty</td>
+                                    </tr>
+
+                                    <tr style="background: #f5f5f5;">
+                                        <td>HVAC Fan</td>
+                                        <td>Normal Duty</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Centrifugal Blower</td>
+                                        <td>Normal Duty</td>
+                                    </tr>
+
+                                </table>
+
+                            </div>
+
+                            <p>
+                                <b>Note:</b> Final selection must be based on
+                                actual load torque, acceleration time, inertia,
+                                overload magnitude, duration and operating cycle.
+                            </p>
+
+                        </div>
+
+
+                        <!-- QUESTION 4 -->
+
+                        <button type="button" class="faq-toggle">
+                            Q. When do we check HD and ND during VFD selection?
+                        </button>
+
+                        <div class="faq-answer" style="display: none; text-align: left;">
+
+                            <p>
+                                Heavy Duty or Normal Duty requirements should be
+                                determined before finalising the VFD model
+                                from the manufacturer's catalogue.
+                            </p>
+
+                            <p><strong>Correct VFD Selection Procedure:</strong></p>
+
+                            <ol style="padding-left: 25px; line-height: 1.8;">
+
+                                <li>
+                                    <b>Check Motor Nameplate:</b>
+                                    Motor kW, voltage, current, frequency,
+                                    RPM, power factor and efficiency.
+                                </li>
+
+                                <li>
+                                    <b>Check Application:</b>
+                                    Crusher, conveyor, fan, pump, mixer, etc.
+                                </li>
+
+                                <li>
+                                    <b>Identify Load Characteristics:</b>
+                                    Constant torque, variable torque or
+                                    other application-specific load profiles.
+                                </li>
+
+                                <li>
+                                    <b>Check Starting Torque and Acceleration Time:</b>
+                                    Calculate the required accelerating torque.
+                                </li>
+
+                                <li>
+                                    <b>Check Overload Requirements:</b>
+                                    Magnitude, duration, frequency and recovery time.
+                                </li>
+
+                                <li>
+                                    <b>Decide HD or ND:</b>
+                                    Based on the actual operating duty.
+                                </li>
+
+                                <li>
+                                    <b>Check Manufacturer Catalogue:</b>
+                                    Select a suitable drive model and voltage class.
+                                </li>
+
+                                <li>
+                                    <b>Verify Output Current and Derating:</b>
+                                    Consider ambient temperature, altitude,
+                                    switching frequency and installation conditions.
+                                </li>
+
+                                <li>
+                                    <b>Check Communication:</b>
+                                    Modbus RTU, Modbus TCP/IP, PROFINET,
+                                    EtherNet/IP or other required protocols.
+                                </li>
+
+                                <li>
+                                    <b>Check Additional Requirements:</b>
+                                    Braking resistor, line reactor, EMC filter,
+                                    motor cable length and safety functions.
+                                </li>
+
+                                <li>
+                                    <b>Finalise VFD Model:</b>
+                                    Verify all electrical, mechanical and
+                                    application requirements.
+                                </li>
+
+                            </ol>
+
+
+                            <!-- SELECTION FLOWCHART -->
+
+                            <p><strong>VFD Selection Flowchart</strong></p>
+
+                            <div style="text-align: center; padding: 15px;
+                background: #fafaff; border-radius: 8px;">
+
+                                <div style="background: #3308d1; color: white;
+                    padding: 12px; border-radius: 6px;">
+                                    Motor Nameplate Details
+                                </div>
+
+                                <div style="font-size: 24px; color: #3308d1;">↓</div>
+
+                                <div style="background: #eeeaff; padding: 12px;
+                    border: 1px solid #3308d1; border-radius: 6px;">
+                                    Identify Application and Load Type
+                                </div>
+
+                                <div style="font-size: 24px; color: #3308d1;">↓</div>
+
+                                <div style="background: #eeeaff; padding: 12px;
+                    border: 1px solid #3308d1; border-radius: 6px;">
+                                    Calculate Starting Torque, Acceleration
+                                    and Overload Requirements
+                                </div>
+
+                                <div style="font-size: 24px; color: #3308d1;">↓</div>
+
+                                <div style="display: grid;
+                    grid-template-columns: 1fr 1fr; gap: 10px;">
+
+                                    <div style="background: #fff3e0; padding: 12px;
+                        border: 1px solid #e67e22;
+                        border-radius: 6px;">
+
+                                        <b>Higher Overload Required</b><br><br>
+                                        Heavy Duty
+
+                                    </div>
+
+                                    <div style="background: #e8f5e9; padding: 12px;
+                        border: 1px solid #27ae60;
+                        border-radius: 6px;">
+
+                                        <b>Lower Overload Required</b><br><br>
+                                        Normal Duty
+
+                                    </div>
+
+                                </div>
+
+                                <div style="font-size: 24px; color: #3308d1;">↓</div>
+
+                                <div style="background: #eeeaff; padding: 12px;
+                    border: 1px solid #3308d1; border-radius: 6px;">
+                                    Check Manufacturer Catalogue
+                                </div>
+
+                                <div style="font-size: 24px; color: #3308d1;">↓</div>
+
+                                <div style="background: #eeeaff; padding: 12px;
+                    border: 1px solid #3308d1; border-radius: 6px;">
+                                    Verify Continuous Current, Overload,
+                                    Derating and Communication
+                                </div>
+
+                                <div style="font-size: 24px; color: #3308d1;">↓</div>
+
+                                <div style="background: #27ae60; color: white;
+                    padding: 12px; border-radius: 6px;">
+                                    Finalise VFD Model
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- QUESTION 5 -->
+
+                        <button type="button" class="faq-toggle">
+                            Q. How does acceleration time affect HD and ND selection?
+                        </button>
+
+                        <div class="faq-answer" style="display: none; text-align: left;">
+
+                            <p>
+                                Shorter acceleration time requires higher
+                                accelerating torque. This can increase the
+                                motor current and VFD overload requirement.
+                            </p>
+
+                            <p><strong>Practical Example: 50 kW Motor</strong></p>
+
+                            <table border="1" style="width: 100%; border-collapse: collapse;
+               font-size: 0.9rem;">
+
+                                <tr style="background: #3308d1; color: white;">
+                                    <th style="padding: 8px;">Parameter</th>
+                                    <th style="padding: 8px;">Value</th>
+                                </tr>
+
+                                <tr>
+                                    <td>Motor Power</td>
+                                    <td>50 kW</td>
+                                </tr>
+                                <tr>
+                                    <td>Motor Voltage</td>
+                                    <td>400 V</td>
+                                </tr>
+                                <tr>
+                                    <td>Rated Speed</td>
+                                    <td>1470 RPM</td>
+                                </tr>
+                                <tr>
+                                    <td>Rated Torque</td>
+                                    <td>324.83 Nm</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Inertia</td>
+                                    <td>10 kg·m²</td>
+                                </tr>
+                                <tr>
+                                    <td>Load Torque</td>
+                                    <td>200 Nm</td>
+                                </tr>
+
+                            </table>
+
+                            <p><strong>Required Motor Torque Formula:</strong></p>
+
+                            <div style="background: #f4f4f4; padding: 15px;
+                border-radius: 5px; text-align: center;">
+
+                                $$T_{required} = T_L + \frac{J \times 2\pi \times N}{60 \times t}$$
+
+                            </div>
+
+                            <div style="overflow-x: auto;">
+
+                                <table border="1" style="width: 100%; border-collapse: collapse;
+                   font-size: 0.85rem;">
+
+                                    <tr style="background: #3308d1; color: white;">
+                                        <th>Acceleration Time</th>
+                                        <th>Required Torque</th>
+                                        <th>Rated Torque %</th>
+                                    </tr>
+
+                                    <tr style="background: #ffebee;">
+                                        <td>5 sec</td>
+                                        <td>507.9 Nm</td>
+                                        <td>156.4%</td>
+                                    </tr>
+
+                                    <tr style="background: #fff3e0;">
+                                        <td>10 sec</td>
+                                        <td>353.9 Nm</td>
+                                        <td>109.0%</td>
+                                    </tr>
+
+                                    <tr style="background: #e8f5e9;">
+                                        <td>15 sec</td>
+                                        <td>302.6 Nm</td>
+                                        <td>93.2%</td>
+                                    </tr>
+
+                                    <tr style="background: #e8f5e9;">
+                                        <td>20 sec</td>
+                                        <td>277.0 Nm</td>
+                                        <td>85.3%</td>
+                                    </tr>
+
+                                    <tr style="background: #e8f5e9;">
+                                        <td>30 sec</td>
+                                        <td>251.3 Nm</td>
+                                        <td>77.4%</td>
+                                    </tr>
+
+                                </table>
+
+                            </div>
+
+                            <p><strong>Engineering Analysis:</strong></p>
+
+                            <ul style="list-style-type: disc; padding-left: 20px;">
+
+                                <li>
+                                    <b>5 Seconds:</b> Requires approximately 156%
+                                    rated motor torque. Even a standard 150%
+                                    overload rating may not be sufficient.
+                                </li>
+
+                                <li>
+                                    <b>10 Seconds:</b> Requires approximately 109%
+                                    rated motor torque. Verify actual drive current
+                                    and motor torque capability.
+                                </li>
+
+                                <li>
+                                    <b>15 Seconds:</b> Required torque is within
+                                    the assumed rated motor torque.
+                                </li>
+
+                            </ul>
+
+                            <p style="background: #fff8e1; padding: 12px;
+              border-left: 4px solid #f39c12;
+              border-radius: 5px;">
+
+                                <b>Important:</b> Motor torque percentage and
+                                VFD current percentage are not necessarily equal.
+                                Actual motor current depends on motor flux,
+                                control method, speed and operating conditions.
+                                Verify the drive and motor torque-current curves
+                                before selecting HD or ND.
+
+                            </p>
+
+                            <p>
+                                <a href="#vfd" style="color: #3308d1; font-weight: bold;">
+                                    Open Interactive VFD Acceleration Graph →
+                                </a>
+                            </p>
+
+                        </div>
+
+
+                        <!-- QUESTION 6 -->
+
+                        <button type="button" class="faq-toggle">
+                            Q. What is the best interview answer for HD vs ND?
+                        </button>
+
+                        <div class="faq-answer" style="display: none; text-align: left;">
+
+                            <div style="background: #eef5ff; padding: 15px;
+                border-left: 4px solid #3308d1;
+                border-radius: 6px; line-height: 1.8;">
+
+                                <p><b>Professional Interview Answer:</b></p>
+
+                                <p>
+                                    Heavy Duty and Normal Duty are two different
+                                    operating ratings of a VFD based on the
+                                    application's overload requirements.
+                                </p>
+
+                                <p>
+                                    Heavy Duty is generally used for applications
+                                    requiring higher starting torque and overload
+                                    capacity, such as crushers and loaded conveyors.
+                                </p>
+
+                                <p>
+                                    Normal Duty is generally used for applications
+                                    requiring lower overload capacity, such as
+                                    centrifugal pumps and fans.
+                                </p>
+
+                                <p>
+                                    For example, in the Inovance MD520 series,
+                                    Heavy Duty provides 150% overload capacity
+                                    for 60 seconds, whereas Normal Duty provides
+                                    110% for 60 seconds under specified conditions.
+                                </p>
+
+                                <p>
+                                    The same VFD can have two different power
+                                    ratings because Heavy Duty operation requires
+                                    additional thermal capacity to handle
+                                    temporary overloads.
+                                </p>
+
+                                <p>
+                                    During VFD selection, I check motor nameplate
+                                    current, load characteristics, starting torque,
+                                    acceleration time, overload requirements and
+                                    manufacturer derating factors before
+                                    finalising the model.
+                                </p>
+
+                            </div>
+
+                            <p><strong>Additional Interview Questions:</strong></p>
+
+                            <p>
+                                <b>Q1. Can we use an HD-rated VFD for a fan?</b><br>
+                                Yes. It can be used if its voltage, current and
+                                application requirements are suitable, but it may
+                                be unnecessarily oversized for the application.
+                            </p>
+
+                            <p>
+                                <b>Q2. Can we use an ND-rated VFD for a crusher?</b><br>
+                                Only if the actual load and overload requirements
+                                are within the drive's ND capabilities. Crushers
+                                generally require Heavy Duty ratings.
+                            </p>
+
+                            <p>
+                                <b>Q3. Does 150% overload mean continuous operation?</b><br>
+                                No. It is a temporary overload capability for a
+                                specified duration and duty cycle.
+                            </p>
+
+                            <p>
+                                <b>Q4. Should we select a VFD based on kW or current?</b><br>
+                                Motor kW is useful for initial selection, but
+                                continuous output current, overload capacity
+                                and application requirements must be verified.
+                            </p>
+
+                            <p>
+                                <b>Q5. Why is HD continuous current lower than ND?</b><br>
+                                To provide additional thermal and current
+                                capacity for temporary overload conditions.
+                            </p>
+
+                            <p>
+                                <b>Q6. Does Heavy Duty always mean constant torque?</b><br>
+                                No. HD and ND describe drive operating ratings.
+                                Constant and variable torque describe mechanical
+                                load characteristics.
+                            </p>
+
+                            <hr>
+
+                            <p>
+                                <b>Manufacturer Reference:</b><br>
+
+                                <a href="https://portal-file.inovance.com/owfile/ProdDoc/CY/19120478-CY/A01/19120478-CY_A01%E3%80%8AMD520-INT%20Series%20High-performance%20General%20AC%20Drive%E3%80%8B20250605_Web.pdf#page=6"
+                                    target="_blank" rel="noopener noreferrer"
+                                    style="color: #3308d1; font-weight: bold;">
+
+                                    Inovance MD520 Technical Catalogue
+
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                        <!-- END OF VFD HEAVY DUTY VS NORMAL DUTY -->
+
                     </ul>
                 </div>
 
@@ -2620,96 +4035,191 @@
                     </li>
 
                 </div>
-<article class="concept-card full-width-card" id="drive-example">
-<details id="vfd" open>
-  <summary>VFD acceleration time · 50 kW, 400 V conveyor</summary>
-  <div class="lesson">
-    <p><b>Acceleration time</b> is the time the drive uses to raise its frequency command from zero to a defined reference frequency. Here the reference is 50 Hz.</p>
-    <p><b>What happens when you press START?</b> Once the PLC permits a start, the drive increases its frequency command gradually. With a linear 15-second ramp from 0 to 50 Hz, the command reaches 25 Hz after 7.5 seconds. The shaft may take longer if the drive reaches its current limit.</p>
-    <p lang="hi-Latn">Motor ko jaldi speed pakadne ke liye zyada torque chahiye. Neeche 5 s aur 15 s select karke dekho ki torque kitna badalta hai.</p>
-    <div class="ramp-grid">
-      <div class="controls">
-        <label for="acc">Ramp time <output id="seconds"></output></label>
-        <input id="acc" type="range" min="1" max="40" value="15">
-        <div style="margin-bottom:18px">
-          <button data-sec="5">5 s</button> <button data-sec="15">15 s</button> <button data-sec="30">30 s</button>
-        </div>
-        <label for="inertia">Total inertia J <output id="mass"></output></label>
-        <input type="range" id="inertia" min="1" max="30" value="10">
-        <label for="load">Load torque <output id="torque"></output></label>
-        <input type="range" id="load" min="0" max="350" step="5" value="200">
-        <button id="restore">Reset example</button>
-      </div>
-      <figure>
-        <svg id="plot" role="img" aria-label="Frequency command versus time" viewBox="0 0 520 280"></svg>
-        <figcaption>Solid purple shows the selected frequency command. The dashed green line shows the fixed 15 s example. Inertia changes torque demand while the programmed ramp stays the same.</figcaption>
-      </figure>
-    </div>
-    <div aria-live="polite">
-      <div class="results">
-        <div>Ramp rate<strong id="rate"></strong></div>
-        <div>Torque needed<strong id="needed"></strong></div>
-        <div>Time at rated torque<strong id="minimum"></strong></div>
-      </div>
-      <p class="note" id="status"></p>
-    </div>
-    <details>
-      <summary>Why is acceleration time required?</summary>
-      <ul>
-        <li>A suitable ramp helps limit motor starting current.</li>
-        <li>It reduces mechanical stress on the drive system.</li>
-        <li>It helps prevent sudden changes in torque and jerky movement.</li>
-        <li>It allows the motor to start smoothly.</li>
-        <li>It helps protect belts, couplings and gearboxes from shock loads.</li>
-      </ul>
-    </details>
-    <details>
-      <summary>What happens if acceleration time is too short?</summary>
-      <ul>
-        <li>The motor may draw high current during startup.</li>
-        <li>The VFD may limit current or trip on an overcurrent fault.</li>
-        <li>A sudden increase in torque can stress mechanical components.</li>
-        <li>The motor may fail to reach the target speed within the set time.</li>
-      </ul>
-    </details>
-    <details>
-      <summary>What happens if acceleration time is too long?</summary>
-      <ul>
-        <li>The motor takes longer to reach the required speed.</li>
-        <li>The process cycle may take longer.</li>
-        <li>Under heavy load, prolonged low-speed operation may cause motor heating, especially if the motor relies on a shaft-mounted cooling fan.</li>
-      </ul>
-    </details>
-    <details open>
-      <summary>How do we calculate 12.33 seconds for this conveyor?</summary>
-      <p><b>Fixed worked example.</b> Assume a three-phase induction motor rated 50 kW shaft output, 400 V, 50 Hz, 4 poles, 1470 rpm, 0.85 power factor and 93% efficiency.</p>
-      <p><b>1. Estimate full-load current.</b> I = 50,000 ÷ (√3 × 400 × 0.85 × 0.93) ≈ <b>91.3 A</b>. Check the actual nameplate current for drive selection.</p>
-      <p><b>2. Calculate shaft torque.</b> T = 9550 × kW ÷ rpm = 9550 × 50 ÷ 1470 ≈ <b>324.83 N·m</b>.</p>
-      <p><b>3. Find the torque available for acceleration.</b> If the conveyor needs 200 N·m to keep moving, 324.83 − 200 = <b>124.83 N·m</b> remains to increase speed.</p>
-      <p><b>4. Calculate time from rest.</b> Use combined motor and load inertia J = 10 kg·m² referred to the motor shaft. Target angular speed ω = 2π × 1470 ÷ 60 ≈ 153.94 rad/s.</p>
-      <p><b>t = J × ω ÷ (Tₘ − Tₗ)</b> = 10 × 153.94 ÷ 124.83 ≈ <b>12.33 s</b>.</p>
-      <p>For a 15 s ramp, required torque = Tₗ + J × ω ÷ t ≈ <b>302.6 N·m</b>. At 5 s it rises to <b>507.9 N·m</b>, about 156% of rated torque.</p>
-    </details>
-    <details><summary>How do different loads affect starting time?</summary>
-      <table><thead><tr><th>Inertia (kg·m²)</th><th>Time at rated torque</th></tr></thead>
-      <tbody><tr><td>5</td><td>6.17 s</td></tr><tr><td>10</td><td>12.33 s</td></tr><tr><td>20</td><td>24.66 s</td></tr><tr><td>30</td><td>37.00 s</td></tr></tbody></table>
-      <p>Here load torque stays at 200 N·m. Doubling inertia doubles the time. Get motor inertia from the datasheet and ask the machine designer for the load inertia referred to the motor shaft.</p>
-    </details>
-    <details><summary>Frequency, speed and deceleration</summary>
-      <p>For a four-pole motor, synchronous speed = 120 × frequency ÷ 4. Slip explains why the rated shaft speed is 1470 rpm at 50 Hz.</p>
-      <table><thead><tr><th>Time (s)</th><th>Command (Hz)</th><th>Sync. rpm</th></tr></thead>
-      <tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>3</td><td>10</td><td>300</td></tr><tr><td>6</td><td>20</td><td>600</td></tr><tr><td>9</td><td>30</td><td>900</td></tr><tr><td>12</td><td>40</td><td>1200</td></tr><tr><td>15</td><td>50</td><td>1500</td></tr></tbody></table>
-      <p>Deceleration time controls the ramp down. A fast stop can return energy to the drive and raise DC bus voltage. Check braking capability and stopping requirements separately.</p>
-    </details>
-    <details><summary>Interview answer and commissioning checks</summary>
-      <p>“I use the load inertia and available accelerating torque to estimate ramp time. For this conveyor I calculated 12.33 seconds at rated torque. I would evaluate a 15-second ramp and check actual speed, drive current and mechanical response under load.”</p>
-      <p>This estimate assumes constant motor and load torques, constant inertia and linear shaft acceleration. Check breakaway torque, the torque-speed curve, current and overload limits, duty cycle and the drive’s ramp reference before using any setting. A long ramp can increase cycle time and heating under load.</p>
-      <p>References — ABB Technical Guide No. 7, section 4.1, and Schneider Electric Altivar ATV610 Programming Manual, ramp settings.</p>
-    </details>
-  </div>
-</details>
+                <article class="concept-card full-width-card" id="drive-example">
+                    <details id="vfd" open>
+                        <summary>VFD acceleration time · 50 kW, 400 V conveyor</summary>
+                        <div class="lesson">
+                            <p><b>Acceleration time</b> is the time the drive uses to raise its frequency command from
+                                zero to a defined reference frequency. Here the reference is 50 Hz.</p>
+                            <p><b>What happens when you press START?</b> Once the PLC permits a start, the drive
+                                increases its frequency command gradually. With a linear 15-second ramp from 0 to 50 Hz,
+                                the command reaches 25 Hz after 7.5 seconds. The shaft may take longer if the drive
+                                reaches its current limit.</p>
+                            <p lang="hi-Latn">Motor ko jaldi speed pakadne ke liye zyada torque chahiye. Neeche 5 s aur
+                                15 s select karke dekho ki torque kitna badalta hai.</p>
+                            <div class="ramp-grid">
+                                <div class="controls">
+                                    <label for="acc">Ramp time <output id="seconds"></output></label>
+                                    <input id="acc" type="range" min="1" max="40" value="15">
+                                    <div style="margin-bottom:18px">
+                                        <button data-sec="5">5 s</button> <button data-sec="15">15 s</button> <button
+                                            data-sec="30">30 s</button>
+                                    </div>
+                                    <label for="inertia">Total inertia J <output id="mass"></output></label>
+                                    <input type="range" id="inertia" min="1" max="30" value="10">
+                                    <label for="load">Load torque <output id="torque"></output></label>
+                                    <input type="range" id="load" min="0" max="350" step="5" value="200">
+                                    <button id="restore">Reset example</button>
+                                </div>
+                                <figure>
+                                    <svg id="plot" role="img" aria-label="Frequency command versus time"
+                                        viewBox="0 0 520 280"></svg>
+                                    <figcaption>Solid purple shows the selected frequency command. The dashed green line
+                                        shows the fixed 15 s example. Inertia changes torque demand while the programmed
+                                        ramp stays the same.</figcaption>
+                                </figure>
+                            </div>
+                            <div aria-live="polite">
+                                <div class="results">
+                                    <div>Ramp rate<strong id="rate"></strong></div>
+                                    <div>Torque needed<strong id="needed"></strong></div>
+                                    <div>Time at rated torque<strong id="minimum"></strong></div>
+                                </div>
+                                <p class="note" id="status"></p>
+                            </div>
+                            <details>
+                                <summary>Why is acceleration time required?</summary>
+                                <ul>
+                                    <li>A suitable ramp helps limit motor starting current.</li>
+                                    <li>It reduces mechanical stress on the drive system.</li>
+                                    <li>It helps prevent sudden changes in torque and jerky movement.</li>
+                                    <li>It allows the motor to start smoothly.</li>
+                                    <li>It helps protect belts, couplings and gearboxes from shock loads.</li>
+                                </ul>
+                            </details>
+                            <details>
+                                <summary>What happens if acceleration time is too short?</summary>
+                                <ul>
+                                    <li>The motor may draw high current during startup.</li>
+                                    <li>The VFD may limit current or trip on an overcurrent fault.</li>
+                                    <li>A sudden increase in torque can stress mechanical components.</li>
+                                    <li>The motor may fail to reach the target speed within the set time.</li>
+                                </ul>
+                            </details>
+                            <details>
+                                <summary>What happens if acceleration time is too long?</summary>
+                                <ul>
+                                    <li>The motor takes longer to reach the required speed.</li>
+                                    <li>The process cycle may take longer.</li>
+                                    <li>Under heavy load, prolonged low-speed operation may cause motor heating,
+                                        especially if the motor relies on a shaft-mounted cooling fan.</li>
+                                </ul>
+                            </details>
+                            <details open>
+                                <summary>How do we calculate 12.33 seconds for this conveyor?</summary>
+                                <p><b>Fixed worked example.</b> Assume a three-phase induction motor rated 50 kW shaft
+                                    output, 400 V, 50 Hz, 4 poles, 1470 rpm, 0.85 power factor and 93% efficiency.</p>
+                                <p><b>1. Estimate full-load current.</b> I = 50,000 ÷ (√3 × 400 × 0.85 × 0.93) ≈ <b>91.3
+                                        A</b>. Check the actual nameplate current for drive selection.</p>
+                                <p><b>2. Calculate shaft torque.</b> T = 9550 × kW ÷ rpm = 9550 × 50 ÷ 1470 ≈ <b>324.83
+                                        N·m</b>.</p>
+                                <p><b>3. Find the torque available for acceleration.</b> If the conveyor needs 200 N·m
+                                    to keep moving, 324.83 − 200 = <b>124.83 N·m</b> remains to increase speed.</p>
+                                <p><b>4. Calculate time from rest.</b> Use combined motor and load inertia J = 10 kg·m²
+                                    referred to the motor shaft. Target angular speed ω = 2π × 1470 ÷ 60 ≈ 153.94 rad/s.
+                                </p>
+                                <p><b>t = J × ω ÷ (Tₘ − Tₗ)</b> = 10 × 153.94 ÷ 124.83 ≈ <b>12.33 s</b>.</p>
+                                <p>For a 15 s ramp, required torque = Tₗ + J × ω ÷ t ≈ <b>302.6 N·m</b>. At 5 s it rises
+                                    to <b>507.9 N·m</b>, about 156% of rated torque.</p>
+                            </details>
+                            <details>
+                                <summary>How do different loads affect starting time?</summary>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Inertia (kg·m²)</th>
+                                            <th>Time at rated torque</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>6.17 s</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td>12.33 s</td>
+                                        </tr>
+                                        <tr>
+                                            <td>20</td>
+                                            <td>24.66 s</td>
+                                        </tr>
+                                        <tr>
+                                            <td>30</td>
+                                            <td>37.00 s</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p>Here load torque stays at 200 N·m. Doubling inertia doubles the time. Get motor
+                                    inertia from the datasheet and ask the machine designer for the load inertia
+                                    referred to the motor shaft.</p>
+                            </details>
+                            <details>
+                                <summary>Frequency, speed and deceleration</summary>
+                                <p>For a four-pole motor, synchronous speed = 120 × frequency ÷ 4. Slip explains why the
+                                    rated shaft speed is 1470 rpm at 50 Hz.</p>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Time (s)</th>
+                                            <th>Command (Hz)</th>
+                                            <th>Sync. rpm</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>10</td>
+                                            <td>300</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>20</td>
+                                            <td>600</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td>30</td>
+                                            <td>900</td>
+                                        </tr>
+                                        <tr>
+                                            <td>12</td>
+                                            <td>40</td>
+                                            <td>1200</td>
+                                        </tr>
+                                        <tr>
+                                            <td>15</td>
+                                            <td>50</td>
+                                            <td>1500</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p>Deceleration time controls the ramp down. A fast stop can return energy to the drive
+                                    and raise DC bus voltage. Check braking capability and stopping requirements
+                                    separately.</p>
+                            </details>
+                            <details>
+                                <summary>Interview answer and commissioning checks</summary>
+                                <p>“I use the load inertia and available accelerating torque to estimate ramp time. For
+                                    this conveyor I calculated 12.33 seconds at rated torque. I would evaluate a
+                                    15-second ramp and check actual speed, drive current and mechanical response under
+                                    load.”</p>
+                                <p>This estimate assumes constant motor and load torques, constant inertia and linear
+                                    shaft acceleration. Check breakaway torque, the torque-speed curve, current and
+                                    overload limits, duty cycle and the drive’s ramp reference before using any setting.
+                                    A long ramp can increase cycle time and heating under load.</p>
+                                <p>References — ABB Technical Guide No. 7, section 4.1, and Schneider Electric Altivar
+                                    ATV610 Programming Manual, ramp settings.</p>
+                            </details>
+                        </div>
+                    </details>
 
-</article>
+                </article>
                 <div class="concept-card full-width-card" style="text-align: left;">
                     <h3 style="text-align: left;"><i class="fa-solid fa-bolt-lightning"></i> HCL
                         (interview answer)</h3>
@@ -4810,91 +6320,91 @@
     </main>
 
     <script>document.addEventListener('DOMContentLoaded', () => {
-  const byId = id => document.getElementById(id);
-  const menu = byId('ee-nav'), toggle = byId('hamburger-lines');
-  function showMenu(open) {
-    menu.classList.toggle('hidden', !open);
-    toggle.classList.toggle('active', open);
-    toggle.setAttribute('aria-expanded', String(open));
-  }
-  toggle.addEventListener('click', () => showMenu(menu.classList.contains('hidden')));
-  document.addEventListener('click', e => {
-    if (e.target.closest('a[href="#vfd"]')) byId('vfd').open = true;
-    if (!toggle.contains(e.target) && (!menu.contains(e.target) || e.target.closest('a'))) showMenu(false);
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
-      showMenu(false);
-      toggle.focus();
-    }
-  });
-  document.querySelectorAll('.faq-toggle').forEach(btn => {
-    const answer = btn.nextElementSibling;
-    if (!answer) return;
-    btn.setAttribute('aria-expanded', String(getComputedStyle(answer).display !== 'none'));
-    btn.onclick = () => {
-      const open = getComputedStyle(answer).display === 'none';
-      answer.style.display = open ? 'block' : 'none';
-      btn.classList.toggle('active-toggle', open);
-      btn.setAttribute('aria-expanded', String(open));
-      if (open) window.MathJax?.typesetPromise?.([answer]);
-    };
-  });
+            const byId = id => document.getElementById(id);
+            const menu = byId('ee-nav'), toggle = byId('hamburger-lines');
+            function showMenu(open) {
+                menu.classList.toggle('hidden', !open);
+                toggle.classList.toggle('active', open);
+                toggle.setAttribute('aria-expanded', String(open));
+            }
+            toggle.addEventListener('click', () => showMenu(menu.classList.contains('hidden')));
+            document.addEventListener('click', e => {
+                if (e.target.closest('a[href="#vfd"]')) byId('vfd').open = true;
+                if (!toggle.contains(e.target) && (!menu.contains(e.target) || e.target.closest('a'))) showMenu(false);
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+                    showMenu(false);
+                    toggle.focus();
+                }
+            });
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+                const answer = btn.nextElementSibling;
+                if (!answer) return;
+                btn.setAttribute('aria-expanded', String(getComputedStyle(answer).display !== 'none'));
+                btn.onclick = () => {
+                    const open = getComputedStyle(answer).display === 'none';
+                    answer.style.display = open ? 'block' : 'none';
+                    btn.classList.toggle('active-toggle', open);
+                    btn.setAttribute('aria-expanded', String(open));
+                    if (open) window.MathJax?.typesetPromise?.([answer]);
+                };
+            });
 
-});</script>
-<script>
-(() => {
-  const byId = id => document.getElementById(id);
-  const card = byId('vfd');
-  document.querySelectorAll('a[href="#vfd"]').forEach(link => {
-    link.addEventListener('click', () => { card.open = true; });
-  });
-  const acc = byId('acc'), inertia = byId('inertia'), load = byId('load');
-  const presets = document.querySelectorAll('#vfd [data-sec]');
-  const rated = 9550 * 50 / 1470, omega = 2 * Math.PI * 1470 / 60;
-  function update() {
-    const t = +acc.value, J = +inertia.value, L = +load.value;
-    const required = L + J * omega / t;
-    const put = (id,value) => byId(id).textContent = value;
-    put('seconds', t+' s');
-    put('mass', J+' kg·m²');
-    put('torque', L+' N·m');
-    put('rate', (50/t).toFixed(2)+' Hz/s');
-    put('needed', required.toFixed(1)+' N·m');
-    put('minimum', rated>L ? (J*omega/(rated-L)).toFixed(2)+' s' : 'Unavailable');
-    byId('status').classList.toggle('over', required>rated);
-    put('status', Math.round(required/rated*100)+'% of rated torque. '+(L>=rated ?
-      'The assumed load uses all available rated torque. A longer ramp alone cannot solve this.' :
-      required>rated ? 'This ramp exceeds rated torque. Try more time or verify the motor and drive overload capability.' :
-      'Within the assumed torque budget. Verify actual starting conditions before commissioning.'));
-    presets.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sec===t)));
-    const svg = byId('plot');
-    svg.setAttribute('aria-label','Linear command from 0 to 50 Hz in '+t+' seconds compared with 15 seconds.');
-    let drawing = '<text x="42" y="19">Frequency (Hz)</text><text x="265" y="275" text-anchor="middle">Time (s)</text>';
-    for(let i=0;i<=5;i++) {
-      const y=220-36*i;
-      drawing+='<path stroke="#d7dfeb" d="M42 '+y+'H490"/><text x="32" y="'+(y+5)+'" text-anchor="end">'+i*10+'</text>';
-    }
-    for(let i=0;i<=40;i+=5) {
-      const x=42+i*11.2;
-      drawing+='<path stroke="#e7ebf3" d="M'+x+' 40V220"/><text x="'+x+'" y="244" text-anchor="middle">'+i+'</text>';
-    }
-    const x=42+t*11.2;
-    drawing+='<path d="M42 220L'+x+' 40H490" stroke="#3308d1" stroke-width="4" fill="none"/>'+
-      '<path d="M42 220L210 40H490" stroke="#09856a" stroke-width="3" stroke-dasharray="7 6" fill="none"/>'+
-      '<path d="M'+x+' 40V220" stroke="#3308d1" stroke-dasharray="3 4"/><circle cx="'+x+'" cy="40" r="6" fill="#3308d1"/>'+
-      '<text x="490" y="19" text-anchor="end" font-weight="bold">50 Hz at '+t+' s</text>';
-    svg.innerHTML = drawing;
-  }
-  [acc,inertia,load].forEach(input => input.oninput = update);
-  presets.forEach(b => b.onclick = () => {acc.value=b.dataset.sec;update();});
-  byId('restore').onclick = () => {
-    [acc,inertia,load].forEach(input => input.value=input.defaultValue);
-    update();
-  };
-  update();
-})();
-</script>
+        });</script>
+    <script>
+        (() => {
+            const byId = id => document.getElementById(id);
+            const card = byId('vfd');
+            document.querySelectorAll('a[href="#vfd"]').forEach(link => {
+                link.addEventListener('click', () => {card.open = true;});
+            });
+            const acc = byId('acc'), inertia = byId('inertia'), load = byId('load');
+            const presets = document.querySelectorAll('#vfd [data-sec]');
+            const rated = 9550 * 50 / 1470, omega = 2 * Math.PI * 1470 / 60;
+            function update() {
+                const t = +acc.value, J = +inertia.value, L = +load.value;
+                const required = L + J * omega / t;
+                const put = (id, value) => byId(id).textContent = value;
+                put('seconds', t + ' s');
+                put('mass', J + ' kg·m²');
+                put('torque', L + ' N·m');
+                put('rate', (50 / t).toFixed(2) + ' Hz/s');
+                put('needed', required.toFixed(1) + ' N·m');
+                put('minimum', rated > L ? (J * omega / (rated - L)).toFixed(2) + ' s' : 'Unavailable');
+                byId('status').classList.toggle('over', required > rated);
+                put('status', Math.round(required / rated * 100) + '% of rated torque. ' + (L >= rated ?
+                    'The assumed load uses all available rated torque. A longer ramp alone cannot solve this.' :
+                    required > rated ? 'This ramp exceeds rated torque. Try more time or verify the motor and drive overload capability.' :
+                        'Within the assumed torque budget. Verify actual starting conditions before commissioning.'));
+                presets.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sec === t)));
+                const svg = byId('plot');
+                svg.setAttribute('aria-label', 'Linear command from 0 to 50 Hz in ' + t + ' seconds compared with 15 seconds.');
+                let drawing = '<text x="42" y="19">Frequency (Hz)</text><text x="265" y="275" text-anchor="middle">Time (s)</text>';
+                for (let i = 0; i <= 5; i++) {
+                    const y = 220 - 36 * i;
+                    drawing += '<path stroke="#d7dfeb" d="M42 ' + y + 'H490"/><text x="32" y="' + (y + 5) + '" text-anchor="end">' + i * 10 + '</text>';
+                }
+                for (let i = 0; i <= 40; i += 5) {
+                    const x = 42 + i * 11.2;
+                    drawing += '<path stroke="#e7ebf3" d="M' + x + ' 40V220"/><text x="' + x + '" y="244" text-anchor="middle">' + i + '</text>';
+                }
+                const x = 42 + t * 11.2;
+                drawing += '<path d="M42 220L' + x + ' 40H490" stroke="#3308d1" stroke-width="4" fill="none"/>' +
+                    '<path d="M42 220L210 40H490" stroke="#09856a" stroke-width="3" stroke-dasharray="7 6" fill="none"/>' +
+                    '<path d="M' + x + ' 40V220" stroke="#3308d1" stroke-dasharray="3 4"/><circle cx="' + x + '" cy="40" r="6" fill="#3308d1"/>' +
+                    '<text x="490" y="19" text-anchor="end" font-weight="bold">50 Hz at ' + t + ' s</text>';
+                svg.innerHTML = drawing;
+            }
+            [acc, inertia, load].forEach(input => input.oninput = update);
+            presets.forEach(b => b.onclick = () => {acc.value = b.dataset.sec; update();});
+            byId('restore').onclick = () => {
+                [acc, inertia, load].forEach(input => input.value = input.defaultValue);
+                update();
+            };
+            update();
+        })();
+    </script>
 </body>
 
 </html>
