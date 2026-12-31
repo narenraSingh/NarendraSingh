@@ -1142,8 +1142,8 @@
         get('topics').innerHTML = topics.map((t, i) => `<button class="topic" onclick="openTopic(${i})"><span>0${i + 1}　↗</span><b>${t[0]}</b><small>${t[1]}</small></button>`).join('');
         function openTopic(i) {
             const t = topics[i];
-            if (i === 0) { location.href = 'https://narenrasingh.github.io/NarendraSingh/electrical-engineering/control-panel-design.html'; return; }
-            if (i === 3) { location.href = 'https://narenrasingh.github.io/NarendraSingh/electrical-engineering/control-panel-design.html#vfd'; return }
+            if (i === 0) { location.href = './electrical-engineering/control-panel-design.html'; return; }
+            if (i === 3) { location.href = './electrical-engineering/electrical-calculator.html'; return }
             show(t[0], `<p>${t[2]}</p>` + (i === 1 ? '<a class="btn" href="https://narenrasingh.github.io/NarendraSingh/electrical-engineering/control-panel-design.html#vfd">Open VFD calculator ↗</a>' : ''));
         }
     </script>
